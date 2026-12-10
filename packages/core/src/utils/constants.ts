@@ -339,6 +339,7 @@ const STREMTHRU_NEWZ_SERVICE = 'stremthru_newz';
 const AIOSTREAMS_SERVICE = 'aiostreams';
 const TORRIN_SERVICE = 'torrin';
 const QBITTORRENT_SERVICE = 'qbittorrent';
+const DELUGE_SERVICE = 'deluge';
 
 const SERVICES = [
   REALDEBRID_SERVICE,
@@ -360,6 +361,7 @@ const SERVICES = [
   AIOSTREAMS_SERVICE,
   TORRIN_SERVICE,
   QBITTORRENT_SERVICE,
+  DELUGE_SERVICE,
 ] as const;
 
 export const BUILTIN_SUPPORTED_SERVICES = [
@@ -380,6 +382,7 @@ export const BUILTIN_SUPPORTED_SERVICES = [
   AIOSTREAMS_SERVICE,
   TORRIN_SERVICE,
   QBITTORRENT_SERVICE,
+  DELUGE_SERVICE,
 ] as const;
 
 export type ServiceId = (typeof SERVICES)[number];
@@ -726,6 +729,56 @@ const SERVICE_DETAILS: Record<
         description:
           "The category torrents AIOStreams adds go in, for tools or rules that work by category. qBittorrent moves them to the category's save path when it manages them automatically, so that path must be one AIOStreams can read too.",
         type: 'string',
+        required: false,
+      },
+      {
+        id: 'skipOtherFiles',
+        name: 'Download Only the Played File',
+        description:
+          "In torrents AIOStreams adds with several files, such as a season pack, don't download the files that aren't played. Saves time and disk, but such a torrent never completes, which **private trackers count as a hit and run**.",
+        type: 'boolean',
+        required: false,
+      },
+    ],
+  },
+  [DELUGE_SERVICE]: {
+    id: DELUGE_SERVICE,
+    name: 'Deluge-Streamer',
+    shortName: 'DEL',
+    capabilities: ['torrents'],
+    knownNames: ['DEL', 'Deluge', 'Deluge-Streamer'],
+    signUpText:
+      'Stream torrents through your own Deluge while it downloads them, where they stay and seed.',
+    credentials: [
+      {
+        id: 'note',
+        name: 'Configuration Help',
+        description:
+          '**Files:** AIOStreams reads what Deluge downloads through the deluge-streamer plugin, which must run alongside Deluge with that plugin installed.\n\n**Seeding:** torrents are never removed from Deluge, so they seed under its own rules.\n\n**Sign-in:** deluge-web needs the web UI password.',
+        type: 'alert',
+        intent: 'info',
+        required: false,
+      },
+      {
+        id: 'url',
+        name: 'deluge-web URL',
+        description: 'Your deluge-web address, such as http://deluge:8112',
+        type: 'url',
+        required: true,
+      },
+      {
+        id: 'password',
+        name: 'Password',
+        description: 'The deluge-web UI password.',
+        type: 'password',
+        required: true,
+      },
+      {
+        id: 'streamUrl',
+        name: 'Streamer URL',
+        description:
+          "The deluge-streamer plugin's address, including its token, such as http://deluge:8890/<token>/. Leave blank to derive it from the plugin's own config over deluge-web.",
+        type: 'url',
         required: false,
       },
       {
@@ -1867,6 +1920,7 @@ export {
   NZBDAV_SERVICE,
   ALTMOUNT_SERVICE,
   QBITTORRENT_SERVICE,
+  DELUGE_SERVICE,
   NNTP_SERVICE,
   EASYNEWS_SERVICE,
   STREMTHRU_NEWZ_SERVICE,

@@ -7,6 +7,7 @@ import {
   handOffQbittorrentStream,
   handOffTorrentStream,
   handOffUsenetStream,
+  openDelugeStream,
   openEngineArchive,
   openNativeUsenetStream,
   openQbittorrentStream,
@@ -118,8 +119,25 @@ async function serveQbittorrent(
   });
 }
 
+async function serveDeluge(
+  req: Request,
+  res: Response,
+  token: string
+): Promise<void> {
+  await serveRangeStream(req, res, {
+    open: (range, signal) =>
+      openDelugeStream({
+        token,
+        range,
+        head: req.method === 'HEAD',
+        signal,
+      }),
+    disposition: disposition(req),
+  });
+}
+
 /**
- * A usenet, torrent or qBittorrent file from the engine. The token is an
+ * A usenet, torrent, qBittorrent or Deluge file from the engine. The token is an
  * encrypted capability minted by whoever already checked the user's
  * credential. The connection is handed to the engine, which answers it
  * directly; one that can't be is served through here.
@@ -135,6 +153,8 @@ export async function serveEngineStream(
     if (stream?.kind === 'torrent') await serveTorrent(req, res, token);
     else if (stream?.kind === 'qbittorrent') {
       await serveQbittorrent(req, res, token);
+    } else if (stream?.kind === 'deluge') {
+      await serveDeluge(req, res, token);
     } else await serveUsenet(req, res, token, stream?.token);
   } catch (err) {
     if (err instanceof DebridError) {

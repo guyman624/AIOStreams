@@ -6,6 +6,7 @@ export * from './nzbdav.js';
 export * from './altmount.js';
 export * from './aiostreams.js';
 export * from './qbittorrent/index.js';
+export * from './deluge/index.js';
 
 import {
   appConfig,
@@ -24,6 +25,7 @@ import { NntpService } from './nntp.js';
 import { EasynewsService } from './easynews.js';
 import { NativeService } from './aiostreams.js';
 import { QbittorrentService } from './qbittorrent/service.js';
+import { DelugeService } from './deluge/service.js';
 
 export function getDebridService(
   serviceName: ServiceId,
@@ -86,6 +88,8 @@ export function getDebridService(
       return new NativeService(config);
     case constants.QBITTORRENT_SERVICE:
       return new QbittorrentService(config);
+    case constants.DELUGE_SERVICE:
+      return new DelugeService(config);
     default:
       if (StremThruPreset.supportedServices.includes(serviceName)) {
         return new StremThruService({

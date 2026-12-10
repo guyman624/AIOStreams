@@ -2,11 +2,13 @@ import { decryptString } from '../utils/index.js';
 import type { TorrentStreamToken } from '../torrent/integration/tokens.js';
 import type { UsenetStreamToken } from '../usenet/integration/tokens.js';
 import type { QbittorrentStreamToken } from '../debrid/qbittorrent/tokens.js';
+import type { DelugeStreamToken } from '../debrid/deluge/tokens.js';
 
 export type EngineStream =
   | { kind: 'usenet'; token: UsenetStreamToken }
   | { kind: 'torrent'; token: TorrentStreamToken }
-  | { kind: 'qbittorrent'; token: QbittorrentStreamToken };
+  | { kind: 'qbittorrent'; token: QbittorrentStreamToken }
+  | { kind: 'deluge'; token: DelugeStreamToken };
 
 /** Where a stream token's file is served; `filename` names it for players. */
 export function engineStreamPath(token: string, filename?: string): string {
@@ -23,6 +25,9 @@ export function decodeEngineStream(token: string): EngineStream | undefined {
     if (kind === 'torrent') return { kind, token: rest as TorrentStreamToken };
     if (kind === 'qbittorrent') {
       return { kind, token: rest as QbittorrentStreamToken };
+    }
+    if (kind === 'deluge') {
+      return { kind, token: rest as DelugeStreamToken };
     }
     return { kind: 'usenet', token: rest as UsenetStreamToken };
   } catch {

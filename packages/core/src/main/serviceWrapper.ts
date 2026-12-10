@@ -19,6 +19,7 @@ import {
   TitleMetadata,
   FileInfo,
   encodeQbittorrentCredential,
+  encodeDelugeCredential,
 } from '../debrid/index.js';
 import { processTorrents } from '../builtins/utils/debrid.js';
 import { StreamContext } from '../streams/context.js';
@@ -611,6 +612,8 @@ export function getServiceCredential(service: {
       );
     case constants.QBITTORRENT_SERVICE:
       return encodeQbittorrentCredential(creds);
+    case constants.DELUGE_SERVICE:
+      return encodeDelugeCredential(creds);
     default:
       return text('apiKey');
   }

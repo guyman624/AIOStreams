@@ -12,6 +12,7 @@ import { TorrentLibraryRepository } from '../db/repositories/torrent-library.js'
 import { torrentFiles } from '../torrent/integration/library.js';
 import type { TorrentStreamToken } from '../torrent/integration/tokens.js';
 import type { QbittorrentStreamToken } from '../debrid/qbittorrent/tokens.js';
+import type { DelugeStreamToken } from '../debrid/deluge/tokens.js';
 import { decodeEngineStreamUrl, type EngineStream } from '../engine/urls.js';
 import type {
   ProbeKind,
@@ -44,6 +45,7 @@ import {
 } from './identity.js';
 import { mediaInfoProber } from './probe.js';
 import {
+  delugeReader,
   httpReader,
   qbittorrentReader,
   torrentReader,
@@ -128,6 +130,8 @@ function queueEngineProbe(
       return queueTorrentProbe(stream.token, path);
     case 'qbittorrent':
       return queueQbittorrentProbe(stream.token, path);
+    case 'deluge':
+      return queueDelugeProbe(stream.token, path);
   }
 }
 
@@ -154,6 +158,32 @@ async function queueQbittorrentProbe(
       });
     },
     open: () => qbittorrentReader(decoded),
+  });
+}
+
+async function queueDelugeProbe(
+  decoded: DelugeStreamToken,
+  path: ProbePath
+): Promise<string | undefined> {
+  const key = torrentKey(decoded.hash);
+  if (!key) return undefined;
+  return mediaInfoProber.queue({
+    releaseKeys: [key],
+    file: decoded.filename,
+    releaseFiles: 0,
+    path,
+    kind: 'torrent',
+    reader: 'engine',
+    onProbed: async (record, probed) => {
+      if (decoded.private) return;
+      contribute({
+        source: { kind: 'torrent', infoHash: decoded.hash },
+        file: probed.file,
+        record,
+        probed,
+      });
+    },
+    open: () => delugeReader(decoded),
   });
 }
 

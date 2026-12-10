@@ -37,6 +37,7 @@ import MarkdownLite from '../../../shared/markdown-lite';
 import { Tooltip } from '@aiostreams/ui/tooltip';
 import { BiTestTube } from 'react-icons/bi';
 import type {
+  DelugeTest,
   QbittorrentTest,
   StatusResponse,
   UserData,
@@ -528,22 +529,66 @@ function SortableServiceItem({
   );
 }
 
-function summarise(test: QbittorrentTest): EndpointTestResult {
+function summarise(test: QbittorrentTest | DelugeTest): EndpointTestResult {
   if (!test.ok) {
     return { ok: false, title: "Couldn't connect", description: test.error };
   }
   const n = test.torrents;
+  const held = `It holds ${n} torrent${n === 1 ? '' : 's'}`;
+  if ('version' in test) {
+    return {
+      ok: true,
+      title: `Connected to qBittorrent ${test.version}`,
+      description: `${held} added from here.`,
+    };
+  }
   return {
     ok: true,
-    title: `Connected to qBittorrent ${test.version}`,
-    description: `It holds ${n} torrent${n === 1 ? '' : 's'} added from here.`,
+    title: 'Connected to Deluge-Streamer.',
+    description: `${held} visible.`,
   };
 }
 
-function QbittorrentTestButton({
+interface ServiceTest {
+  /** POST route under /debrid. */
+  path: `/${string}`;
+  /** The credential field the test button rides next to. */
+  field: string;
+  /** The field the result summary renders after. */
+  after: string;
+  /** Whether the form has everything the test needs. */
+  ready: (values: Record<string, any>) => boolean;
+  /** The test request body, from the modal's values. */
+  body: (values: Record<string, any>) => Record<string, unknown>;
+}
+
+const SERVICE_TESTS: Partial<Record<ServiceId, ServiceTest>> = {
+  qbittorrent: {
+    path: '/debrid/qbittorrent/test',
+    field: 'url',
+    after: 'password',
+    ready: (values) => Boolean(values.url && values.username),
+    body: (values) => ({
+      url: values.url,
+      username: values.username,
+      password: values.password ?? '',
+    }),
+  },
+  deluge: {
+    path: '/debrid/deluge/test',
+    field: 'url',
+    after: 'password',
+    ready: (values) => Boolean(values.url),
+    body: (values) => ({ url: values.url, password: values.password ?? '' }),
+  },
+};
+
+function EndpointTestButton({
+  service,
   values,
   onResult,
 }: {
+  service: ServiceTest;
   values: Record<string, any>;
   onResult: (result: EndpointTestResult | null) => void;
 }) {
@@ -553,15 +598,9 @@ function QbittorrentTestButton({
     setTesting(true);
     onResult(null);
     try {
-      const result = await api<QbittorrentTest>(
-        'POST /debrid/qbittorrent/test',
-        {
-          body: {
-            url: values.url,
-            username: values.username,
-            password: values.password ?? '',
-          },
-        }
+      const result = await api<QbittorrentTest | DelugeTest>(
+        `POST ${service.path}`,
+        { body: service.body(values) }
       );
       onResult(summarise(result));
     } catch (err) {
@@ -585,7 +624,7 @@ function QbittorrentTestButton({
           icon={<BiTestTube />}
           onClick={test}
           loading={testing}
-          disabled={!values.url || !values.username || testing}
+          disabled={!service.ready(values) || testing}
           aria-label="Test connection"
           className="shrink-0"
         />
@@ -668,7 +707,8 @@ function ServiceModal({
         }}
       >
         {credentials.map((opt) => {
-          const tested = serviceId === 'qbittorrent' && opt.id === 'url';
+          const serviceTest = serviceId ? SERVICE_TESTS[serviceId] : undefined;
+          const tested = !!serviceTest && opt.id === serviceTest.field;
           const field = (
             <TemplateOption
               option={{
@@ -686,12 +726,13 @@ function ServiceModal({
               }}
             />
           );
-          if (tested) {
+          if (tested && serviceTest) {
             return (
               <div key={opt.id}>
                 <div className="flex items-end gap-2">
                   <div className="flex-1 min-w-0">{field}</div>
-                  <QbittorrentTestButton
+                  <EndpointTestButton
+                    service={serviceTest}
                     values={localValues}
                     onResult={setTestResult}
                   />
@@ -707,9 +748,9 @@ function ServiceModal({
           return (
             <div key={opt.id} className="space-y-2">
               {field}
-              {serviceId === 'qbittorrent' &&
-                opt.id === 'password' &&
-                testResult && <EndpointTestSummary result={testResult} />}
+              {serviceTest && opt.id === serviceTest.after && testResult && (
+                <EndpointTestSummary result={testResult} />
+              )}
             </div>
           );
         })}

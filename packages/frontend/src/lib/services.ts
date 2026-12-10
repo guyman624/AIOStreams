@@ -27,6 +27,7 @@ export const SERVICE_LOGO_MAP: Record<ServiceId, string> = {
   aiostreams: '/logo.png',
   torrin: 'https://torrin.app/favicon.png',
   qbittorrent: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/qbittorrent.png',
+  deluge: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/deluge.png',
 };
 
 type ServiceDetails = NonNullable<

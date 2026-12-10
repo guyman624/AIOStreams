@@ -7,6 +7,8 @@ import { openTorrentFile } from '../torrent/integration/stream-session.js';
 import type { TorrentStreamToken } from '../torrent/integration/tokens.js';
 import { openQbittorrentFile } from '../debrid/qbittorrent/stream.js';
 import type { QbittorrentStreamToken } from '../debrid/qbittorrent/tokens.js';
+import { openDelugeFile } from '../debrid/deluge/stream.js';
+import type { DelugeStreamToken } from '../debrid/deluge/tokens.js';
 import {
   isOwnHostRedirect,
   MIN_PLAUSIBLE_FILE_SIZE,
@@ -32,6 +34,10 @@ export function qbittorrentReader(
   decoded: QbittorrentStreamToken
 ): Promise<OpenedFile> {
   return openQbittorrentFile(decoded);
+}
+
+export function delugeReader(decoded: DelugeStreamToken): Promise<OpenedFile> {
+  return openDelugeFile(decoded);
 }
 
 export function contentDispositionName(

@@ -23,6 +23,7 @@ import {
   onPlay,
   FeatureControl,
   testQbittorrent,
+  testDeluge,
 } from '@aiostreams/core';
 import { z, ZodError } from 'zod';
 import {
@@ -185,13 +186,11 @@ router.get(
               signal
             ),
         },
-        ...fallbacks.map(
-          (f): FailoverAttempt => ({
-            label: describeChainItem(f),
-            rank: f.rank,
-            resolve: resolveTarget(f),
-          })
-        ),
+        ...fallbacks.map((f): FailoverAttempt => ({
+          label: describeChainItem(f),
+          rank: f.rank,
+          resolve: resolveTarget(f),
+        })),
       ];
 
       const runCfg = {
@@ -342,6 +341,32 @@ router.post(
         .json(
           createResponse({ success: true, data: await testQbittorrent(input) })
         );
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+const DelugeTestSchema = z.object({
+  url: z.url(),
+  password: z.string(),
+});
+
+router.post(
+  '/deluge/test',
+  loginRateLimiter,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const disabled = FeatureControl.disabledServices.get(
+        constants.DELUGE_SERVICE
+      );
+      if (disabled) {
+        throw new APIError(constants.ErrorCode.BAD_REQUEST, 403, disabled);
+      }
+      const input = DelugeTestSchema.parse(req.body);
+      res
+        .status(200)
+        .json(createResponse({ success: true, data: await testDeluge(input) }));
     } catch (error) {
       next(error);
     }

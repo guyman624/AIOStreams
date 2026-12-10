@@ -18,6 +18,7 @@ import { Preset } from './preset.js';
 import { releaseKeyKind } from '../release-blocklist/keys.js';
 import { stremthruSpecialCases } from './stremthru.js';
 import { encodeQbittorrentCredential } from '../debrid/qbittorrent/index.js';
+import { encodeDelugeCredential } from '../debrid/deluge/index.js';
 
 export class BuiltinStreamParser extends StreamParser {
   protected override getReleaseKey(stream: Stream): string | undefined {
@@ -294,6 +295,7 @@ export class BuiltinAddonPreset extends Preset {
           })
         ),
       [constants.QBITTORRENT_SERVICE]: encodeQbittorrentCredential,
+      [constants.DELUGE_SERVICE]: encodeDelugeCredential,
     };
     const altmountSpecialCase: Partial<
       Record<ServiceId, (credentials: any) => any>

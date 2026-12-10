@@ -66,6 +66,8 @@ export interface SearchMetadata extends TitleMetadata {
   tmdbId?: number | null;
   tvdbId?: number | null;
   isAnime?: boolean;
+  /** Romaji title from the anime database entry, present when the content is anime. */
+  romajiTitle?: string;
   /** Full title list with language tags, used by buildQueries for language-aware scraping. */
   titlesWithLang?: MetadataTitle[];
   /** ISO 639-1 code of the content's original language (from TMDB). */
@@ -503,6 +505,17 @@ export abstract class BaseDebridAddon<T extends BaseDebridConfig> {
       titles = [metadata.primaryTitle];
     }
 
+    // Anime releases are frequently indexed under the romaji title (the
+    // AniList title) instead of the primary (western) title; add it so those
+    // releases aren't missed.
+    if (metadata.isAnime && metadata.romajiTitle) {
+      const romaji = cleanTitle(metadata.romajiTitle);
+      const romajiNorm = normaliseTitle(romaji);
+      if (romajiNorm && !titles.some((t) => normaliseTitle(t) === romajiNorm)) {
+        titles.push(romaji);
+      }
+    }
+
     // Drop non-Latin-script titles from queries
     if (appConfig.builtins.scrape.latinQueriesOnly) {
       const latin = titles.filter(isPredominantlyLatin);
@@ -784,6 +797,7 @@ export abstract class BaseDebridAddon<T extends BaseDebridConfig> {
       tmdbId: metadata.tmdbId ?? null,
       tvdbId: metadata.tvdbId ?? null,
       isAnime: animeEntry ? true : false,
+      romajiTitle: animeEntry?.title,
       ongoingSeason:
         metadata.nextAirDate && metadata.seasons?.length
           ? Number(parsedId.season) ===

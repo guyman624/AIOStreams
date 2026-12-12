@@ -461,7 +461,7 @@ export const builtinsSchema = {
       default: true,
       label: 'Prefer .torrent files',
       description:
-        "Add a torrent that isn't cached on the service from its `.torrent` rather than a magnet when the indexer says whether it's private. A private torrent, or one known only by its `.torrent`, always goes from the file; one that is cached always goes as a magnet, so a passkey never reaches the service for it.",
+        "Add a torrent that isn't cached on the service from its `.torrent` rather than a magnet when its source links a download. A private torrent always goes from the file; one that is cached always goes as a magnet, so a passkey never reaches the service for it.",
       env: [
         'BUILTIN_TORRENT_PREFER_FILES',
         'BUILTIN_DEBRID_USE_TORRENT_DOWNLOAD_URL',

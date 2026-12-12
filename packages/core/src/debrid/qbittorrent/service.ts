@@ -192,17 +192,40 @@ export class QbittorrentService implements TorrentDebridService {
   private async add(info: PlaybackInfo & { type: 'torrent' }): Promise<void> {
     const file = await fileToAdd(info, false);
     if (file) {
+      logger.debug(
+        {
+          hash: info.hash,
+          title: info.title,
+          indexer: info.indexer,
+          bytes: file.length,
+        },
+        'adding torrent from .torrent file'
+      );
       await this.client.add({
         file,
         name: `${info.title ?? info.hash}.torrent`,
       });
     } else if (info.private) {
+      logger.debug(
+        { hash: info.hash, title: info.title, indexer: info.indexer },
+        'no .torrent for private torrent, refusing magnet'
+      );
       throw failure(
         400,
         'STORE_MAGNET_INVALID',
         "a private torrent can't be added without its .torrent"
       );
     } else {
+      logger.debug(
+        {
+          hash: info.hash,
+          title: info.title,
+          indexer: info.indexer,
+          private: info.private,
+          hasDownloadUrl: !!info.downloadUrl,
+        },
+        'adding torrent via magnet'
+      );
       await this.client.add({ magnet: magnetOf(info) });
     }
     void this.client.reannounce(info.hash).catch(() => {});

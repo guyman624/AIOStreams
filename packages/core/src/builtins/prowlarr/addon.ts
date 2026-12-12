@@ -245,9 +245,9 @@ export class ProwlarrAddon extends BaseDebridAddon<ProwlarrAddonConfig> {
       const magnetUrl = result.guid?.includes('magnet:')
         ? result.guid
         : undefined;
-      const downloadUrl = result.magnetUrl?.startsWith('http')
-        ? result.magnetUrl
-        : result.downloadUrl;
+      // Prowlarr proxies both links: `downloadUrl` wraps the indexer's
+      // `.torrent`, `magnetUrl` wraps the magnet, which fetches cannot read.
+      const downloadUrl = result.downloadUrl;
       const infoHash = validateInfoHash(
         result.infoHash ||
           (magnetUrl ? extractInfoHashFromMagnet(magnetUrl) : undefined)

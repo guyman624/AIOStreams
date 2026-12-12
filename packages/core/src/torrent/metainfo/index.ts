@@ -156,8 +156,8 @@ export async function torrentForPlay(ref: TorrentRef): Promise<TorrentMeta> {
  * The `.torrent` to give a service for a torrent, or none to add it by magnet:
  * never when the service already holds the torrent, as it answers at play, so
  * a passkey never reaches it; always for a private one; otherwise when it was
- * fetched already, or the instance prefers files and the indexer said whether
- * it's private. A public torrent whose file can't be had goes by magnet.
+ * fetched already, or the instance prefers files and the source links a
+ * download. A torrent whose file can't be had goes by magnet.
  */
 export async function fileToAdd(
   info: TorrentRef & { hash: string; private?: boolean },
@@ -168,7 +168,7 @@ export async function fileToAdd(
   if (kept) return kept;
   const wanted =
     info.private === true ||
-    (appConfig.builtins.torrent.preferFiles && info.private !== undefined);
+    (appConfig.builtins.torrent.preferFiles && !!info.downloadUrl);
   if (!wanted) return undefined;
   const key = refKey(info);
   const [known] = key ? await knownMeta([key]).catch(() => []) : [];

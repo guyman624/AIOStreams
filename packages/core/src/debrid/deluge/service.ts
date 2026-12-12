@@ -210,18 +210,41 @@ export class DelugeService implements TorrentDebridService {
   private async add(info: PlaybackInfo & { type: 'torrent' }): Promise<void> {
     const file = await fileToAdd(info, false);
     if (file) {
+      logger.debug(
+        {
+          hash: info.hash,
+          title: info.title,
+          indexer: info.indexer,
+          bytes: file.length,
+        },
+        'adding torrent from .torrent file'
+      );
       const id = await this.client.addTorrentFile(
         `${info.title ?? info.hash}.torrent`,
         file
       );
       ours.add((id ?? info.hash).toLowerCase());
     } else if (info.private) {
+      logger.debug(
+        { hash: info.hash, title: info.title, indexer: info.indexer },
+        'no .torrent for private torrent, refusing magnet'
+      );
       throw failure(
         400,
         'STORE_MAGNET_INVALID',
         "a private torrent can't be added without its .torrent"
       );
     } else {
+      logger.debug(
+        {
+          hash: info.hash,
+          title: info.title,
+          indexer: info.indexer,
+          private: info.private,
+          hasDownloadUrl: !!info.downloadUrl,
+        },
+        'adding torrent via magnet'
+      );
       ours.add(
         (await this.client.addTorrentMagnet(magnetOf(info))).toLowerCase()
       );

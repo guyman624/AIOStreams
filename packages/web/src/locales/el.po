@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "POT-Creation-Date: 2026-10-16 20:39+0100\n"
-"PO-Revision-Date: 2026-12-05 09:27+0000\n"
+"PO-Revision-Date: 2026-12-09 23:59+0000\n"
 "Last-Translator: Nasos Vasileiadis <nosvasedis@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/aiostreams/web-app/el/>\n"
 "Language: el\n"
@@ -17,9 +17,8 @@ msgstr "(εσύ)"
 
 #. placeholder {0}: badges.length
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "{0, plural, one {# badge of your own} other {# badges of your own}}"
-msgstr "{badgeCount, plural, one {# δική σου ετικέτα} other {# δικές σου ετικέτες}}"
+msgstr "{0, plural, one {# δική σου ετικέτα} other {# δικές σου ετικέτες}}"
 
 #: src/app/sign-in/page.tsx
 msgid "{address} did not answer. Check that it is running, then try again."
@@ -42,13 +41,17 @@ msgid "{count, plural, one {# minute} other {# minutes}}"
 msgstr "{count, plural, one {# λεπτό} other {# λεπτά}}"
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "{count, plural, one {# pack} other {# packs}}"
-msgstr "{packCount, plural, one {# πακέτο} other {# πακέτα}}"
+msgstr "{count, plural, one {# πακέτο} other {# πακέτα}}"
 
 #: src/app/settings/_components/common.tsx
 msgid "{count, plural, one {# second} other {# seconds}}"
 msgstr "{count, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}"
+
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "{count, plural, one {# subtitle} other {# subtitles}}"
+msgstr "{count, plural, one {# τίτλος} other {# τίτλοι}}"
 
 #: src/features/playlists/playlists.tsx
 msgid "{count, plural, one {# title} other {# titles}}"
@@ -92,6 +95,7 @@ msgstr "{episodeCount, plural, one {# επεισόδιο που έχεις δε�
 
 #: src/app/downloads/page.tsx src/app/history/page.tsx
 #: src/app/item/_components/seasons.tsx
+#: src/features/downloads/choose-episodes.tsx
 msgid "{episodeCount, plural, one {# episode} other {# episodes}}"
 msgstr "{episodeCount, plural, one {# επεισόδιο} other {# επεισόδια}}"
 
@@ -157,7 +161,13 @@ msgstr "{inProgress, plural, one {# σε εξέλιξη} other {# σε εξέλ�
 msgid "{key} is taken by {taken}"
 msgstr "Το {key} χρησιμοποιείται ήδη για: {taken}"
 
-#: src/app/downloads/page.tsx src/app/live-tv/_components/channel-details.tsx
+#: src/components/filter-bar.tsx
+#, fuzzy
+msgid "{label}: {shown}"
+msgstr "Τώρα: {shown}"
+
+#: src/app/downloads/page.tsx src/app/home/page.tsx
+#: src/app/live-tv/_components/channel-details.tsx
 #: src/components/media/card-preview.tsx src/components/media/episodes.tsx
 msgid "{left} left"
 msgstr "Υπόλοιπο: {left}"
@@ -184,23 +194,20 @@ msgid "{movies} and {episodes} watched"
 msgstr "Έχεις δει {movies} και {episodes}"
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "{n, plural, one {# badge} other {# badges}}"
-msgstr "{count, plural, one {# ετικέτα} other {# ετικέτες}}"
+msgstr "{n, plural, one {# ετικέτα} other {# ετικέτες}}"
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "{n, plural, one {# quick filter} other {# quick filters}}"
-msgstr "{count, plural, one {Προστέθηκε # γρήγορο φίλτρο} other {Προστέθηκαν # γρήγορα φίλτρα}}"
+msgstr "{n, plural, one {# γρήγορο φίλτρο} other {# γρήγορα φίλτρα}}"
 
 #: src/app/settings/playback.tsx
 msgid "{n, plural, one {After # episode} other {After # episodes}}"
 msgstr "{n, plural, one {Μετά από # επεισόδιο} other {Μετά από # επεισόδια}}"
 
 #: src/features/community/browser.tsx
-#, fuzzy
 msgid "{name} added"
-msgstr "Ημερομηνία προσθήκης"
+msgstr "Προστέθηκε: {name}"
 
 #: src/features/versions/unaired-question.tsx
 msgid "{name} airs {day} ({until}). Download it anyway?"
@@ -221,11 +228,16 @@ msgstr "Αποχώρησε από την ομαδική προβολή: {name}"
 #: src/app/settings/_components/css-items.tsx
 #: src/components/shell/theme-styles.tsx
 msgid "{name} was taken down from the community site, so it's off"
-msgstr ""
+msgstr "Το {name} αποσύρθηκε από τον ιστότοπο της κοινότητας και απενεργοποιήθηκε"
 
 #: src/app/settings/streaming.tsx
 msgid "{network} (not connected)"
 msgstr "{network} (χωρίς σύνδεση)"
+
+#: src/components/media/episodes.tsx
+#, fuzzy
+msgid "{number}. {name}"
+msgstr "Το {name} σου"
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "{off} off"
@@ -237,7 +249,7 @@ msgstr "{others, plural, one {Επίλεξε την έκδοση για λήψη
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "{own}, plus {packs}"
-msgstr ""
+msgstr "{own} και {packs}"
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "{packs} and {own}"
@@ -293,11 +305,11 @@ msgstr "{shown}×"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "{source} · the file changed"
-msgstr ""
+msgstr "{source} · Το αρχείο άλλαξε"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "{source} · version {next} is out"
-msgstr ""
+msgstr "{source} · Κυκλοφόρησε η έκδοση {next}"
 
 #: src/features/player/controls.tsx src/features/player/picture-in-picture.tsx
 msgid "{stepSeconds, plural, one {Back # second} other {Back # seconds}}"
@@ -333,7 +345,8 @@ msgstr "{up} ({uploaded} συνολικά)"
 
 #. Each {name} is written in the player link as it is here.
 #: src/app/settings/player.tsx
-msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
+#, fuzzy
+msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {srt} the one your settings start with, as SRT, {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
 msgstr "Το {url} είναι η διεύθυνση της ροής, το {encodedUrl} η ίδια διεύθυνση με κωδικοποίηση URL, το {scheme} το σχήμα της, το {filename} το όνομα του αρχείου, το {subtitles} κάθε εξωτερικός υπότιτλος (η παράμετρός του επαναλαμβάνεται για κάθε αρχείο), το {title} ο τίτλος μαζί με το επεισόδιο, το {position} το δευτερόλεπτο έναρξης ({positionMs} σε χιλιοστά του δευτερολέπτου) και το {returnUrl} ένας σύνδεσμος επιστροφής εδώ για προγράμματα αναπαραγωγής που αναφέρουν πού σταμάτησαν. Όλες οι τιμές εκτός από το {url} έχουν κωδικοποίηση URL. Μετά το intent://, το {url} χρησιμοποιείται χωρίς το σχήμα του."
 
 #: src/app/settings/streaming.tsx
@@ -343,6 +356,10 @@ msgstr "{used} από όσα έπαιξαν, αποθηκευμένα για ν�
 #: src/app/settings/cache.tsx
 msgid "{used} used. Past this, what was used longest ago goes first."
 msgstr "Χρησιμοποιούνται {used}. Όταν ξεπεραστεί αυτό το όριο, αφαιρούνται πρώτα όσα έχουν να χρησιμοποιηθούν περισσότερο καιρό."
+
+#: src/app/settings/subtitles.tsx
+msgid "{value}%"
+msgstr ""
 
 #: src/features/party/party-layer.tsx
 msgid "{who} jumped to {to}"
@@ -424,13 +441,25 @@ msgstr "Η αναζήτηση κωδικού γίνεται στον διακο�
 msgid "A day"
 msgstr "Μία ημέρα"
 
+#: src/components/shell/new-app-notice.tsx
+msgid "A faster app takes this one's place, on TVs from 2018 on. It installs beside this one, the way you installed this one: the page this code opens has it."
+msgstr ""
+
 #: src/app/settings/cache.tsx
 msgid "A month"
 msgstr "Ένας μήνας"
 
+#: src/components/shell/new-app-notice.tsx
+msgid "A new app for LG TVs"
+msgstr ""
+
+#: src/components/shell/new-app-notice.tsx
+msgid "A new app for Samsung TVs"
+msgstr ""
+
 #: src/app/settings/_components/css-items.tsx
 msgid "A new major version can change how it looks a lot."
-msgstr ""
+msgstr "Μια νέα κύρια έκδοση μπορεί να αλλάξει σημαντικά την εμφάνιση."
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "A regular expression. Case never matters."
@@ -443,6 +472,10 @@ msgstr "Ένας διακομιστής αναμετάδοσης τρίτου, �
 #: src/components/shell/input-setup.tsx
 msgid "A remote's or gamepad's buttons work too."
 msgstr "Λειτουργούν και τα κουμπιά τηλεχειριστηρίου ή χειριστηρίου παιχνιδιών."
+
+#: src/app/settings/browsing.tsx
+msgid "A row with more ends with a card that opens the whole library in Discover."
+msgstr ""
 
 #: src/app/settings/playback.tsx
 msgid "A set time before the end."
@@ -491,6 +524,17 @@ msgstr "Λογαριασμός"
 msgid "Account and server"
 msgstr "Λογαριασμός και διακομιστής"
 
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Action"
+msgstr "Ενέργειες"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Action & Adventure"
+msgstr ""
+
 #: src/app/history/page.tsx
 msgid "Actions"
 msgstr "Ενέργειες"
@@ -517,6 +561,11 @@ msgstr "Προσθήκη αρχείου…"
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Add a filter"
+msgstr "Προσθήκη φίλτρου"
+
+#: src/app/settings/subtitles.tsx
+#, fuzzy
+msgid "Add a font"
 msgstr "Προσθήκη φίλτρου"
 
 #: src/app/settings/_components/shortcut-settings.tsx
@@ -562,9 +611,9 @@ msgstr "Προσθήκη σε λίστα αναπαραγωγής"
 msgid "Add to this playlist"
 msgstr "Προσθήκη σε αυτή τη λίστα"
 
-#: src/features/community/browser.tsx
+#: src/features/community/browser.tsx src/features/player/options.tsx
 msgid "Added"
-msgstr ""
+msgstr "Προστέθηκε"
 
 #: src/features/player/controls.tsx
 msgid "Added {name}"
@@ -583,9 +632,12 @@ msgid "Address"
 msgstr "Διεύθυνση"
 
 #: src/app/settings/_components/css-items.tsx
-#, fuzzy
 msgid "Address of a CSS file"
-msgstr "Προσθήκη φίλτρου"
+msgstr "Διεύθυνση αρχείου CSS"
+
+#: src/app/settings/subtitles.tsx
+msgid "Adds a .ttf or .otf font of your own to the fonts above."
+msgstr ""
 
 #: src/app/settings/playback.tsx
 msgid "Ads"
@@ -594,6 +646,11 @@ msgstr "Διαφημίσεις"
 #: src/app/settings/_components/advanced.tsx
 msgid "Advanced"
 msgstr "Για προχωρημένους"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Adventure"
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Ahead"
@@ -611,8 +668,14 @@ msgstr "Προβολή"
 msgid "Airs {day} · {until}"
 msgstr "Προβάλλεται {day} · {until}"
 
+#: src/app/item/_components/header.tsx
+#, fuzzy
+msgid "airs {until}"
+msgstr "Προβάλλεται {day} · {until}"
+
 #: src/app/discover/page.tsx src/app/favourites/page.tsx
-#: src/components/media/kind-tabs.tsx src/features/versions/version-list.tsx
+#: src/app/settings/browsing.tsx src/components/media/kind-tabs.tsx
+#: src/features/versions/version-list.tsx
 msgid "All"
 msgstr "Όλα"
 
@@ -666,17 +729,28 @@ msgid "Always shows subtitles, in your language when the version has them."
 msgstr "Εμφανίζει πάντα υπότιτλους, στη γλώσσα σου όταν η έκδοση τους διαθέτει."
 
 #: src/app/settings/audio.tsx
-msgid "An audio track you pick while watching a show sets the language for its other episodes. Picking what the settings above would play forgets it."
+#, fuzzy
+msgid "An audio track you pick plays again the next time you watch that title, and in a show's other episodes. Picking what the settings above would play forgets it."
 msgstr "Το κομμάτι ήχου που επιλέγεις όσο παρακολουθείς μια σειρά ορίζει τη γλώσσα και για τα άλλα επεισόδιά της. Αν επιλέξεις αυτό που θα αναπαρήγαγαν οι παραπάνω ρυθμίσεις, η προτίμηση διαγράφεται."
 
-#: src/app/settings/about.tsx src/app/settings/page.tsx
-#: src/lib/hosts/jellyfin-android.ts
+#: src/lib/hosts/jellyfin-android.ts src/lib/hosts/shell/android.ts
 msgid "Android app"
 msgstr "Εφαρμογή Android"
 
 #: src/app/settings/player.tsx
 msgid "Android's own player, which uses less battery: the screen shows the video as the device decodes it, at the video's frame rate. Plays video the device can decode. Styled subtitles look as they do in mpv."
 msgstr "Το πρόγραμμα αναπαραγωγής του Android καταναλώνει λιγότερη μπαταρία: η οθόνη εμφανίζει το βίντεο καθώς το αποκωδικοποιεί η συσκευή, στον ρυθμό καρέ του βίντεο. Αναπαράγει βίντεο που μπορεί να αποκωδικοποιήσει η συσκευή. Οι υπότιτλοι με μορφοποίηση εμφανίζονται όπως στο mpv."
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Animation"
+msgstr "Διαμόρφωση"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Anime"
+msgstr ""
 
 #: src/app/settings/player.tsx src/lib/input/actions.ts
 msgid "Anime upscaling"
@@ -710,8 +784,20 @@ msgstr "Γλώσσα εφαρμογής"
 msgid "App settings"
 msgstr "Ρυθμίσεις εφαρμογής"
 
+#: src/app/settings/apps.tsx
+msgid "App's own renderer"
+msgstr ""
+
+#: src/lib/hosts/shell/tvos.ts
+msgid "Apple TV app"
+msgstr ""
+
 #: src/app/settings/_components/css-items.tsx
 msgid "Applied in this order, under your own CSS. Updates wait until you apply them."
+msgstr "Εφαρμόζονται με αυτή τη σειρά πριν από το δικό σου CSS. Οι ενημερώσεις εφαρμόζονται όταν το επιλέξεις."
+
+#: src/app/settings/theme.tsx
+msgid "Applied on top of the theme. If it ever hides the page, hold Play/Pause on the remote to reload without it."
 msgstr ""
 
 #: src/app/settings/theme.tsx
@@ -844,7 +930,7 @@ msgstr "Ετικέτες"
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Badges from the community"
-msgstr ""
+msgstr "Ετικέτες από την κοινότητα"
 
 #: src/app/settings/interface.tsx
 msgid "Bar"
@@ -861,6 +947,12 @@ msgstr "Οι αρνητικές τιμές αναπαράγουν τον ήχο 
 #: src/features/player/options.tsx src/lib/input/actions.ts
 msgid "Bigger subtitles"
 msgstr "Μεγαλύτεροι υπότιτλοι"
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Biography"
+msgstr "Φιλμογραφία"
 
 #: src/lib/streams/index.ts
 msgid "Bitrate"
@@ -926,10 +1018,15 @@ msgstr "Κάτω γραμμή"
 msgid "Brightness {percent}%"
 msgstr "Φωτεινότητα {percent}%"
 
+#: src/app/settings/subtitles.tsx
+#, fuzzy
+msgid "Brightness over HDR video"
+msgstr "Φωτεινότητα {percent}%"
+
 #: src/app/settings/_components/css-items.tsx
 #: src/app/settings/_components/pack-list.tsx
 msgid "Browse the community"
-msgstr ""
+msgstr "Περιήγηση στην κοινότητα"
 
 #: src/lib/input/keys.ts
 msgid "Browser Home"
@@ -1078,7 +1175,7 @@ msgstr "Συνομιλία"
 msgid "Check now"
 msgstr "Έλεγχος τώρα"
 
-#: src/app/settings/apps.tsx src/lib/hosts/shell/index.ts
+#: src/app/settings/apps.tsx src/lib/hosts/shell/updates.ts
 msgid "Checking…"
 msgstr "Γίνεται έλεγχος…"
 
@@ -1101,6 +1198,12 @@ msgstr "Επίλεξε διακομιστή"
 #: src/components/media/item-menu.tsx
 msgid "Choose a version"
 msgstr "Επίλεξε έκδοση"
+
+#: src/features/downloads/choose-episodes.tsx
+#: src/features/downloads/download-button.tsx
+#, fuzzy
+msgid "Choose episodes"
+msgstr "Εμφάνιση επεισοδίων"
 
 #: src/app/settings/cache.tsx src/app/settings/streaming.tsx
 msgid "Clear"
@@ -1161,14 +1264,18 @@ msgstr "Χρώματα, γυαλί και προσαρμοσμένο CSS"
 msgid "Combine movie and show results"
 msgstr "Ενιαία αποτελέσματα για ταινίες και σειρές"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Comedy"
+msgstr ""
+
 #: src/app/settings/audio.tsx src/lib/playback/controller.ts
 msgid "Commentary"
 msgstr "Σχολιασμός"
 
 #: src/app/settings/_components/css-items.tsx
-#, fuzzy
 msgid "Community, version {version}"
-msgstr "Γίνεται λήψη της έκδοσης {version}…"
+msgstr "Κοινότητα, έκδοση {version}"
 
 #: src/app/settings/player.tsx
 msgid "Compatibility"
@@ -1227,9 +1334,14 @@ msgid "Continue"
 msgstr "Συνέχεια"
 
 #: src/app/home/page.tsx src/app/settings/browsing.tsx
-#: src/features/player/next-episode.tsx
+#: src/components/shell/watch-next.tsx src/features/player/next-episode.tsx
 msgid "Continue watching"
 msgstr "Συνέχεια παρακολούθησης"
+
+#: src/lib/format.ts
+#, fuzzy
+msgid "Continuing"
+msgstr "Συνέχεια"
 
 #: src/app/settings/player.tsx
 msgid "Controls"
@@ -1267,7 +1379,7 @@ msgstr "Κουμπί στη γωνία"
 msgid "Could not add to {name}"
 msgstr "Δεν ήταν δυνατή η προσθήκη στη λίστα {name}"
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Could not check: {error}"
 msgstr "Δεν ήταν δυνατός ο έλεγχος: {error}"
 
@@ -1386,11 +1498,11 @@ msgstr "Δεν ήταν δυνατή η έναρξη ομαδικής προβο
 
 #: src/features/community/browser.tsx
 msgid "Couldn't add it. Try again in a moment."
-msgstr ""
+msgstr "Δεν ήταν δυνατή η προσθήκη. Δοκίμασε ξανά σε λίγο."
 
 #: src/app/settings/_components/css-items.tsx
 msgid "Couldn't fetch the update. Try again in a moment."
-msgstr ""
+msgstr "Δεν ήταν δυνατή η λήψη της ενημέρωσης. Δοκίμασε ξανά σε λίγο."
 
 #: src/lib/party/follow.ts
 msgid "Couldn't open {title}."
@@ -1402,7 +1514,7 @@ msgstr "Δεν ήταν δυνατή η επικοινωνία με τον δι�
 
 #: src/app/settings/_components/css-items.tsx
 msgid "Couldn't read CSS from that address. Its host has to allow other sites to read the file."
-msgstr ""
+msgstr "Δεν ήταν δυνατή η ανάγνωση του CSS από αυτή τη διεύθυνση. Ο διακομιστής του αρχείου πρέπει να επιτρέπει την πρόσβαση από άλλους ιστότοπους."
 
 #: src/app/settings/playback.tsx
 msgid "Countdown"
@@ -1445,6 +1557,12 @@ msgstr "Όταν εμφανίζεται η προτροπή για το επόμ
 msgid "Crew"
 msgstr "Ομάδα παραγωγής"
 
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Crime"
+msgstr "Βυσσινί"
+
 #: src/app/settings/theme.tsx
 msgid "Crimson"
 msgstr "Βυσσινί"
@@ -1455,11 +1573,11 @@ msgstr "Περικοπή"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "CSS from the community"
-msgstr ""
+msgstr "CSS από την κοινότητα"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "CSS from the community or an address"
-msgstr ""
+msgstr "CSS από την κοινότητα ή από διεύθυνση"
 
 #: src/lib/input/keys.ts
 msgid "Ctrl"
@@ -1555,7 +1673,7 @@ msgstr "Φθίνουσα σειρά"
 msgid "Desert"
 msgstr "Έρημος"
 
-#: src/app/settings/about.tsx src/app/settings/page.tsx
+#: src/app/settings/about.tsx src/lib/hosts/shell/desktop.ts
 msgid "Desktop app"
 msgstr "Εφαρμογή υπολογιστή"
 
@@ -1633,6 +1751,12 @@ msgstr "Σταθερή στήλη"
 msgid "Docked keeps it in a column of its own. Floating hovers it over the page, a little in from the edge. Corner button shrinks it to the current page's button in the top corner, which opens into the whole menu."
 msgstr "Η σταθερή στήλη διατηρεί το μενού σε ξεχωριστή στήλη. Το αιωρούμενο μενού εμφανίζεται πάνω από τη σελίδα, λίγο μέσα από την άκρη. Το κουμπί στη γωνία το περιορίζει στο κουμπί της τρέχουσας σελίδας στην επάνω γωνία, που ανοίγει ολόκληρο το μενού."
 
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Documentary"
+msgstr "Σχολιασμός"
+
 #: src/app/settings/about.tsx
 msgid "Documentation"
 msgstr "Τεκμηρίωση"
@@ -1675,6 +1799,7 @@ msgstr "Κάτω"
 
 #: src/app/item/_components/actions.tsx src/app/settings/about.tsx
 #: src/components/media/item-menu.tsx
+#: src/features/downloads/choose-episodes.tsx
 #: src/features/downloads/download-button.tsx
 #: src/features/versions/version-list.tsx src/lib/streams/index.ts
 msgid "Download"
@@ -1708,7 +1833,7 @@ msgstr "Γίνεται λήψη"
 msgid "Downloading the start…"
 msgstr "Λήψη του αρχικού τμήματος…"
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Downloading version {version}…"
 msgstr "Γίνεται λήψη της έκδοσης {version}…"
 
@@ -1730,6 +1855,11 @@ msgstr "Ταυτόχρονες λήψεις"
 msgid "Downloads wait for Wi-Fi or another unmetered network rather than use mobile data."
 msgstr "Οι λήψεις περιμένουν σύνδεση Wi-Fi ή άλλο δίκτυο χωρίς χρέωση βάσει χρήσης, αντί να χρησιμοποιούν δεδομένα κινητής."
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Drama"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Draw subtitles on the graphics card"
 msgstr "Απόδοση υποτίτλων μέσω κάρτας γραφικών"
@@ -1737,6 +1867,10 @@ msgstr "Απόδοση υποτίτλων μέσω κάρτας γραφικών
 #: src/lib/i18n.ts
 msgid "Drawer"
 msgstr "Συρόμενο πλαίσιο"
+
+#: src/app/settings/apps.tsx
+msgid "Draws the app with its own renderer instead of the system's web view, which makes it faster throughout. The app restarts when you change this."
+msgstr ""
 
 #: src/app/item/_components/actions.tsx
 msgid "Drop"
@@ -1762,6 +1896,15 @@ msgstr "Κάθε φίλτρο εμφανίζεται ως μικρό κουμπ�
 #: src/app/settings/_components/version-settings.tsx
 msgid "Edit"
 msgstr "Επεξεργασία"
+
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "Embedded"
+msgstr "Προστέθηκε"
+
+#: src/lib/format.ts
+msgid "Ended"
+msgstr ""
 
 #: src/features/player/controls.tsx
 msgid "Ends at {endsAt}"
@@ -1873,6 +2016,10 @@ msgstr "ExoPlayer για χαμηλότερη κατανάλωση μπαταρ�
 msgid "Export"
 msgstr "Εξαγωγή"
 
+#: src/features/player/options.tsx
+msgid "External"
+msgstr ""
+
 #: src/app/settings/interface.tsx
 msgid "Fade"
 msgstr "Διαβαθμισμένη σκίαση"
@@ -1880,6 +2027,16 @@ msgstr "Διαβαθμισμένη σκίαση"
 #: src/app/downloads/page.tsx src/lib/streams/index.ts
 msgid "Failed"
 msgstr "Απέτυχε"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Family"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Fantasy"
+msgstr ""
 
 #: src/features/remote/remote-sheet.tsx src/lib/input/keys.ts
 msgid "Fast forward"
@@ -1988,6 +2145,11 @@ msgstr "Ακολουθεί την επιλεγμένη κάρτα, στη γων
 msgid "Font"
 msgstr "Γραμματοσειρά"
 
+#: src/app/settings/subtitles.tsx
+#, fuzzy
+msgid "Font file"
+msgstr "Εισαγωγή αρχείου"
+
 #: src/app/settings/audio.tsx
 msgid "For a receiver on an optical or ARC link, which gets other surround formats as stereo otherwise."
 msgstr "Για ενισχυτή με οπτική σύνδεση ή ARC, όπου οι άλλες μορφές περιβάλλοντος ήχου θα μεταδίδονταν διαφορετικά ως στερεοφωνικές."
@@ -2037,6 +2199,11 @@ msgstr "Πλήρεις"
 #: src/features/player/options.tsx src/lib/input/actions.ts
 msgid "Full screen"
 msgstr "Πλήρης οθόνη"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Game Show"
+msgstr ""
 
 #: src/lib/input/actions.ts
 msgid "General"
@@ -2178,6 +2345,12 @@ msgstr "Απόκρυψη επεισοδίων"
 msgid "Hide QR code"
 msgstr "Απόκρυψη κωδικού QR"
 
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "History"
+msgstr "Επαναφορά ιστορικού"
+
 #. Holding the next key down, as in Hold + Enter
 #: src/lib/input/keys.ts
 msgid "Hold"
@@ -2198,12 +2371,22 @@ msgid "Home and libraries"
 msgstr "Αρχική και βιβλιοθήκες"
 
 #: src/app/settings/page.tsx
+#, fuzzy
+msgid "Home, posters and episodes"
+msgstr "Αρχική, αφίσες, τρέιλερ και επεισόδια"
+
+#: src/app/settings/page.tsx
 msgid "Home, posters, trailers and episodes"
 msgstr "Αρχική, αφίσες, τρέιλερ και επεισόδια"
 
 #: src/app/settings/theme.tsx
 msgid "Home, search and catalogs"
 msgstr "Αρχική, αναζήτηση και κατάλογοι"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Horror"
+msgstr ""
 
 #: src/features/party/in-party.tsx
 msgid "Host"
@@ -2261,6 +2444,10 @@ msgstr "Πώς να χρησιμοποιείς την εφαρμογή και τ
 msgid "Huge"
 msgstr "Τεράστιο"
 
+#: src/components/shell/new-app-notice.tsx
+msgid "If this app doesn't update by itself, the page this code opens has the new one."
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "Image"
 msgstr "Εικόνα"
@@ -2305,7 +2492,7 @@ msgstr "Μόνο στην πλοήγηση"
 msgid "In this collection"
 msgstr "Σε αυτή τη συλλογή"
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Install"
 msgstr "Εγκατάσταση"
 
@@ -2336,6 +2523,11 @@ msgstr "Κωδικός ή σύνδεσμος πρόσκλησης"
 #: src/features/party/in-party.tsx
 msgid "Invite link copied"
 msgstr "Ο σύνδεσμος πρόσκλησης αντιγράφηκε"
+
+#: src/lib/hosts/shell/ios.ts
+#, fuzzy
+msgid "iOS app"
+msgstr "Άλλη εφαρμογή"
 
 #: src/app/settings/_components/licenses.tsx
 msgid "It came with no licence text."
@@ -2430,6 +2622,11 @@ msgstr "Συντομεύσεις πληκτρολογίου"
 msgid "Keys, remotes and gamepads"
 msgstr "Πλήκτρα, τηλεχειριστήρια και χειριστήρια παιχνιδιών"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Kids"
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "Label"
 msgstr "Όνομα ετικέτας"
@@ -2455,7 +2652,12 @@ msgstr "Γλώσσα και έξοδος"
 msgid "Large"
 msgstr "Μεγάλο"
 
+#: src/app/settings/interface.tsx
+msgid "Larger, for reading from across the room and moving around with a remote or controller. Automatic uses it on TVs and games consoles. The app reloads to change it."
+msgstr ""
+
 #: src/app/live-tv/_components/channel-details.tsx
+#: src/components/shell/new-app-notice.tsx
 #: src/components/shell/update-prompt.tsx
 msgid "Later"
 msgstr "Αργότερα"
@@ -2512,6 +2714,10 @@ msgstr "Επιτρέπει στον αποκωδικοποιητή της τηλ
 msgid "Lets the TV's decoder keep picture and sound in step itself, which plays 4K and HDR more smoothly on some TVs. Turn it off if video stutters or stays black."
 msgstr "Επιτρέπει στον αποκωδικοποιητή της τηλεόρασης να συγχρονίζει την εικόνα και τον ήχο, για πιο ομαλή αναπαραγωγή 4K και HDR σε ορισμένες τηλεοράσεις. Απενεργοποίησέ το αν η εικόνα κολλάει ή παραμένει μαύρη."
 
+#: src/lib/hosts/tv-app.ts
+msgid "LG TV app"
+msgstr ""
+
 #: src/app/settings/_components/licenses.tsx
 msgid "Licences"
 msgstr "Άδειες χρήσης"
@@ -2521,9 +2727,8 @@ msgid "Link a pack someone shares, in this app's format or the one Fusion and Nu
 msgstr "Σύνδεσε ένα πακέτο που μοιράζεται κάποιος, στη μορφή αυτής της εφαρμογής ή σε εκείνη των Fusion και Nuvio. Ενημερώνεται αυτόματα με τις αλλαγές του δημιουργού του."
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "Link quick filters someone shares. They stay up to date with their author's changes."
-msgstr "Σύνδεσε ένα πακέτο που μοιράζεται κάποιος, στη μορφή αυτής της εφαρμογής ή σε εκείνη των Fusion και Nuvio. Ενημερώνεται αυτόματα με τις αλλαγές του δημιουργού του."
+msgstr "Σύνδεσε γρήγορα φίλτρα που έχει μοιραστεί κάποιος. Ενημερώνονται αυτόματα όταν τα αλλάζει ο δημιουργός τους."
 
 #: src/app/settings/theme.tsx
 msgid "Liquid glass"
@@ -2559,7 +2764,7 @@ msgstr "Ζωντανά"
 msgid "Live TV"
 msgstr "Ζωντανή τηλεόραση"
 
-#: src/features/party/in-party.tsx
+#: src/components/media/media-row/loading.tsx src/features/party/in-party.tsx
 msgid "Loading"
 msgstr "Φόρτωση"
 
@@ -2610,6 +2815,10 @@ msgstr "Κύριο"
 #: src/app.tsx
 msgid "Manage servers"
 msgstr "Διαχείριση διακομιστών"
+
+#: src/app/settings/subtitles.tsx
+msgid "Many TVs show subtitles over HDR video far brighter than the picture, so TVs dim them by default."
+msgstr ""
 
 #: src/features/versions/external-prompt.tsx
 msgid "Mark as watched"
@@ -2774,6 +2983,16 @@ msgstr "Χρησιμοποιεί το mpv σε αυτό το παράθυρο, �
 msgid "mpv.conf, input.conf, scripts and shaders in this folder apply to the built-in mpv."
 msgstr "Τα mpv.conf, input.conf, scripts και shaders σε αυτόν τον φάκελο εφαρμόζονται στο ενσωματωμένο mpv."
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Music"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Musical"
+msgstr ""
+
 #: src/features/player/picture-in-picture.tsx src/features/player/volume.tsx
 #: src/lib/input/actions.ts
 msgid "Mute"
@@ -2782,6 +3001,12 @@ msgstr "Σίγαση"
 #: src/lib/input/keys.ts
 msgid "Mute key"
 msgstr "Πλήκτρο σίγασης"
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Mystery"
+msgstr "Χθες"
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/components/media/sort-picker.tsx src/features/playlists/playlists.tsx
@@ -2815,6 +3040,11 @@ msgstr "Νέος κωδικός"
 #: src/features/playlists/playlists.tsx
 msgid "New playlist"
 msgstr "Νέα λίστα αναπαραγωγής"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "News"
+msgstr ""
 
 #: src/features/player/controls.tsx src/features/remote/remote-sheet.tsx
 #: src/lib/i18n.ts
@@ -2860,6 +3090,7 @@ msgid "Next trailer"
 msgstr "Επόμενο τρέιλερ"
 
 #: src/app/home/page.tsx src/app/settings/browsing.tsx
+#: src/components/shell/watch-next.tsx
 msgid "Next up"
 msgstr "Επόμενα επεισόδια"
 
@@ -3008,7 +3239,7 @@ msgstr "Κανονική ταχύτητα"
 msgid "Not aired yet"
 msgstr "Δεν έχει προβληθεί ακόμη"
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Not checked yet."
 msgstr "Δεν έχει ελεγχθεί ακόμη."
 
@@ -3051,7 +3282,7 @@ msgstr "Δεν βρέθηκε τίποτα."
 
 #: src/features/community/browser.tsx
 msgid "Nothing here runs on this version of the app yet."
-msgstr ""
+msgstr "Κανένα από αυτά τα στοιχεία δεν είναι ακόμη συμβατό με αυτή την έκδοση της εφαρμογής."
 
 #: src/features/playlists/playlists.tsx
 msgid "Nothing here yet. Add titles from their menu, or from the suggestions below."
@@ -3069,10 +3300,10 @@ msgstr "Δεν αναπαράγεται τίποτα εκεί."
 msgid "Nothing marked as a favourite yet."
 msgstr "Δεν έχει προστεθεί ακόμη τίποτα στα αγαπημένα."
 
-#: src/app/discover/page.tsx src/app/live-tv/page.tsx
 #: src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/audio.tsx
 #: src/app/settings/browsing.tsx src/app/settings/theme.tsx
+#: src/components/option-menu.tsx
 msgid "Nothing matches."
 msgstr "Δεν υπάρχει καμία αντιστοιχία."
 
@@ -3084,7 +3315,7 @@ msgstr "Δεν αναπαράγεται ακόμη τίποτα."
 msgid "Nothing plays on this channel right now."
 msgstr "Δεν μεταδίδεται τίποτα σε αυτό το κανάλι αυτή τη στιγμή."
 
-#: src/lib/hosts/shell/android.ts
+#: src/lib/hosts/shell/mobile.ts
 msgid "Nothing was heard"
 msgstr "Δεν ακούστηκε τίποτα"
 
@@ -3128,15 +3359,24 @@ msgstr "Η εφαρμογή δεν υποστηρίζει ακόμη αναπα�
 msgid "NZB user agent"
 msgstr "User agent για NZB"
 
+#: src/app/settings/audio.tsx
+msgid "Object audio"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Ocean"
 msgstr "Ωκεανός"
 
-#: src/app/settings/audio.tsx src/app/settings/streaming.tsx
-#: src/app/settings/subtitles.tsx src/features/player/options.tsx
-#: src/features/remote/remote-sheet.tsx src/lib/playback/sound.ts
+#: src/app/settings/audio.tsx src/app/settings/interface.tsx
+#: src/app/settings/streaming.tsx src/app/settings/subtitles.tsx
+#: src/features/player/options.tsx src/features/remote/remote-sheet.tsx
+#: src/lib/playback/sound.ts
 msgid "Off"
 msgstr "Ανενεργό"
+
+#: src/app/settings/theme.tsx
+msgid "Off for now. Fix or clear it here, then hold Play/Pause on the remote to reload with it."
+msgstr ""
 
 #: src/app/settings/theme.tsx
 msgid "Off for this visit, since the address ends in <0>?safe</0>. Fix or clear it here, then open the app without it."
@@ -3150,13 +3390,18 @@ msgstr "Αν το απενεργοποιήσεις, το τρέιλερ εξακ
 msgid "Off, the video jumps instead."
 msgstr "Αν απενεργοποιηθεί, γίνεται άμεση μετακίνηση στο βίντεο."
 
-#: src/components/shell/usage-stats.tsx
+#: src/components/shell/new-app-notice.tsx src/components/shell/usage-stats.tsx
 msgid "OK"
 msgstr "Εντάξει"
 
 #: src/app/settings/cache.tsx
 msgid "Older ones wait for the server instead. Without a connection, everything saved is shown."
 msgstr "Τα παλαιότερα περιμένουν απόκριση από τον διακομιστή. Χωρίς σύνδεση, εμφανίζονται όλα τα αποθηκευμένα στοιχεία."
+
+#: src/app/settings/interface.tsx
+#, fuzzy
+msgid "On"
+msgstr "Άνοιγμα"
 
 #: src/features/party/in-party.tsx
 msgid "on {relay}"
@@ -3190,6 +3435,11 @@ msgstr "Σε αυτόν τον διακομιστή"
 msgid "On wide screens"
 msgstr "Σε πλατιές οθόνες"
 
+#: src/app/servers/page.tsx
+#, fuzzy
+msgid "On your network"
+msgstr "Μόνο ένα δίκτυο"
+
 #: src/components/shell/usage-stats.tsx
 msgid "Once a day, the app sends an anonymous count with your type of device, system, app version, language, and country and region. Nothing that identifies you or what you watch is kept."
 msgstr "Μία φορά την ημέρα, η εφαρμογή στέλνει μια ανώνυμη καταμέτρηση με τον τύπο συσκευής, το σύστημα, την έκδοση εφαρμογής, τη γλώσσα, τη χώρα και την περιοχή σου. Δεν αποθηκεύει στοιχεία που ταυτοποιούν εσένα ή δείχνουν τι παρακολουθείς."
@@ -3209,6 +3459,11 @@ msgstr "Μία κάθε φορά"
 #: src/app/settings/streaming.tsx
 msgid "One network only"
 msgstr "Μόνο ένα δίκτυο"
+
+#: src/lib/subtitles/font-file.ts
+#, fuzzy
+msgid "Only .ttf and .otf fonts can be added"
+msgstr "Μπορούν να προστεθούν μόνο αρχεία {names}"
 
 #: src/lib/subtitles/files.ts
 msgid "Only {names} files can be added"
@@ -3284,6 +3539,11 @@ msgstr "Άνοιγμα ρυθμίσεων"
 #: src/app/downloads/page.tsx
 msgid "Open the app's downloads"
 msgstr "Άνοιγμα των λήψεων της εφαρμογής"
+
+#: src/components/shell/link-code.tsx
+#, fuzzy
+msgid "Open this on another device"
+msgstr "Αναπαραγωγή σε άλλη συσκευή"
 
 #: src/lib/input/actions.ts
 msgid "Opens the menu of what is selected, as a right click does."
@@ -3443,12 +3703,16 @@ msgid "Paste badges as JSON to add them to yours, or paste a pack's address to l
 msgstr "Επικόλλησε ετικέτες σε μορφή JSON για να τις προσθέσεις στις δικές σου ή τη διεύθυνση ενός πακέτου για να το συνδέσεις."
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "Paste quick filters as JSON to add them to yours, or paste a pack's address to link it."
-msgstr "Επικόλλησε ετικέτες σε μορφή JSON για να τις προσθέσεις στις δικές σου ή τη διεύθυνση ενός πακέτου για να το συνδέσεις."
+msgstr "Επικόλλησε γρήγορα φίλτρα σε μορφή JSON για να τα προσθέσεις στα δικά σου ή επικόλλησε τη διεύθυνση ενός πακέτου για να το συνδέσεις."
 
 #: src/app/settings/streaming.tsx
 msgid "Paste the .conf file your VPN service gives out, or import it. It stays on this device."
+msgstr "Επικόλλησε ή εισήγαγε το αρχείο .conf που σου δίνει η υπηρεσία VPN. Αποθηκεύεται σε αυτή τη συσκευή."
+
+#: src/app/settings/streaming.tsx
+#, fuzzy
+msgid "Paste the text of the .conf file your VPN service gives out. It stays on this device."
 msgstr "Επικόλλησε ή εισήγαγε το αρχείο .conf που σου δίνει η υπηρεσία VPN. Αποθηκεύεται σε αυτή τη συσκευή."
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3526,6 +3790,14 @@ msgstr "Επίλεξε την ατάκα που άκουσες στο {heardAt}.
 #: src/features/versions/version-list.tsx
 msgid "Pick the version to download."
 msgstr "Επίλεξε την έκδοση για λήψη."
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to start: an episode or a whole season"
+msgstr ""
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to stop"
+msgstr ""
 
 #: src/app/settings/player.tsx src/features/player/options.tsx
 #: src/lib/input/actions.ts
@@ -3696,7 +3968,7 @@ msgstr "Αναπαραγωγή με mpv"
 msgid "Play/Pause"
 msgstr "Αναπαραγωγή/Παύση"
 
-#: src/app/settings/page.tsx src/lib/hosts/shell/exo-stats.ts
+#: src/app/settings/page.tsx src/lib/hosts/shell/player-stats.ts
 #: src/lib/hosts/shell/player.ts src/lib/playback/webgpu.ts
 msgid "Playback"
 msgstr "Αναπαραγωγή"
@@ -3786,6 +4058,10 @@ msgstr "Αναπαράγει Dolby Vision όταν το υποστηρίζει �
 msgid "Plays faster for as long as the key is held, at the speed set in Playback settings."
 msgstr "Αναπαράγει πιο γρήγορα όσο κρατάς πατημένο το πλήκτρο, με την ταχύτητα που έχει οριστεί στις ρυθμίσεις αναπαραγωγής."
 
+#: src/app/settings/audio.tsx
+msgid "Plays the heights in TrueHD Atmos and DTS:X, on a receiver with Atmos or headphones with spatial audio. Off, they play as plain surround sound. Needs Channels on Automatic, and Dialogue boost and Night mode off."
+msgstr ""
+
 #: src/app/settings/about.tsx
 msgid "Plays the video."
 msgstr "Αναπαράγει το βίντεο."
@@ -3814,7 +4090,7 @@ msgstr "Προεπιλογές"
 msgid "Press a key"
 msgstr "Πάτησε ένα πλήκτρο"
 
-#: src/lib/hosts/shell/android.ts
+#: src/lib/hosts/shell/leave.ts
 msgid "Press Back again to leave"
 msgstr "Πάτησε ξανά «Πίσω» για έξοδο"
 
@@ -3886,6 +4162,20 @@ msgstr "Επαναφέρει όλα τα πλήκτρα στην αρχική τ
 msgid "QR code"
 msgstr "Κωδικός QR"
 
+#: src/components/shell/link-code.tsx
+#, fuzzy
+msgid "QR code of the address"
+msgstr "Κοινοποίηση πρόσκλησης"
+
+#: src/features/party/in-party.tsx
+#, fuzzy
+msgid "QR code of the invite"
+msgstr "Κοινοποίηση πρόσκλησης"
+
+#: src/components/shell/new-app-notice.tsx
+msgid "QR code of the page with the new app"
+msgstr ""
+
 #: src/app/settings/player.tsx src/features/player/options.tsx
 msgid "Quality"
 msgstr "Ποιότητα"
@@ -3905,7 +4195,7 @@ msgstr "Γρήγορα φίλτρα"
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Quick filters from the community"
-msgstr ""
+msgstr "Γρήγορα φίλτρα από την κοινότητα"
 
 #: src/app/settings/interface.tsx
 msgid "Rail"
@@ -3974,6 +4264,12 @@ msgid "Reads and decodes the file itself and draws it on the graphics card, so i
 msgstr "Διαβάζει και αποκωδικοποιεί το αρχείο και εμφανίζει το βίντεο μέσω της κάρτας γραφικών. Έτσι υποστηρίζει και μορφές που δεν παίζει το πρόγραμμα περιήγησης, όπως HEVC, Dolby Vision, AC-3, E-AC-3, TrueHD και DTS. Αν δεν μπορεί να παίξει μια έκδοση, τη μεταβιβάζει στο πρόγραμμα αναπαραγωγής του προγράμματος περιήγησης."
 
 #: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Reality"
+msgstr "Ποιότητα"
+
+#: src/lib/format.ts
 msgid "Recap"
 msgstr "Ανακεφαλαίωση"
 
@@ -4027,7 +4323,8 @@ msgid "Released"
 msgstr "Κυκλοφορία"
 
 #: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
-msgid "Remember picks per show"
+#, fuzzy
+msgid "Remember picks"
 msgstr "Απομνημόνευση επιλογών ανά σειρά"
 
 #: src/app/live-tv/_components/channel-details.tsx
@@ -4160,7 +4457,7 @@ msgstr "Επαναφορά θέματος"
 msgid "Restart"
 msgstr "Επανεκκίνηση"
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Restart now"
 msgstr "Επανεκκίνηση τώρα"
 
@@ -4210,6 +4507,12 @@ msgstr "Γρήγορη επιστροφή"
 msgid "Right"
 msgstr "Δεξιά"
 
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Romance"
+msgstr "Ακύρωση"
+
 #: src/app/settings/browsing.tsx
 msgid "Rotates through featured titles"
 msgstr "Εναλλαγή προβεβλημένων τίτλων"
@@ -4242,6 +4545,10 @@ msgstr "Διάρκεια"
 #: src/lib/format.ts
 msgid "S{s}E{e}"
 msgstr "Σ{s}Ε{e}"
+
+#: src/lib/hosts/tv-app.ts
+msgid "Samsung TV app"
+msgstr ""
 
 #: src/app/settings/subtitles.tsx
 msgid "Sans serif"
@@ -4329,6 +4636,26 @@ msgstr "Εμφανίστηκε"
 msgid "Saw its subtitle"
 msgstr "Εμφανίστηκε ο υπότιτλος"
 
+#: src/components/shell/link-code.tsx
+#, fuzzy
+msgid "Scan the code with your phone, or open this address in a browser."
+msgstr "Άλλαξέ τα από κινητό, υπολογιστή ή πρόγραμμα περιήγησης."
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Sci-Fi"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Sci-Fi & Fantasy"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Science Fiction"
+msgstr ""
+
 #: src/app/item/_components/trailer.tsx
 msgid "Scroll up for playback controls"
 msgstr "Κύλησε προς τα πάνω για τα στοιχεία ελέγχου"
@@ -4341,11 +4668,10 @@ msgstr "SDH"
 msgid "SDH, with sounds described"
 msgstr "SDH, με περιγραφή ήχων"
 
-#: src/app/discover/page.tsx src/app/search/page.tsx
-#: src/app/settings/_components/licenses.tsx
+#: src/app/search/page.tsx src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/apps.tsx
-#: src/components/shell/layout.tsx src/features/community/browser.tsx
-#: src/lib/input/actions.ts
+#: src/components/option-menu.tsx src/components/shell/layout.tsx
+#: src/features/community/browser.tsx src/lib/input/actions.ts
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -4359,7 +4685,7 @@ msgstr "Φωνητική αναζήτηση"
 
 #: src/features/community/browser.tsx
 msgid "Search names, summaries and authors"
-msgstr ""
+msgstr "Αναζήτηση σε ονόματα, περιλήψεις και δημιουργούς"
 
 #: src/app/settings/page.tsx
 msgid "Search settings"
@@ -4377,9 +4703,19 @@ msgstr "Αναζητήσεις"
 msgid "Searching"
 msgstr "Γίνεται αναζήτηση"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Season {season}"
 msgstr "Σεζόν {season}"
+
+#: src/app/item/_components/seasons.tsx
+#, fuzzy
+msgid "Seasons"
+msgstr "Σεζόν {season}"
+
+#: src/components/media/cards.tsx
+#, fuzzy
+msgid "See all"
+msgstr "Επιλογή όλων"
 
 #: src/components/media/item-menu.tsx
 msgid "See the download"
@@ -4387,7 +4723,7 @@ msgstr "Προβολή λήψης"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "See what changed on the community site"
-msgstr ""
+msgstr "Δες τι άλλαξε στον ιστότοπο της κοινότητας"
 
 #: src/lib/streams/index.ts
 msgid "Seeds"
@@ -4503,7 +4839,7 @@ msgstr "Κοινοποίηση πρόσκλησης"
 
 #: src/features/community/browser.tsx
 msgid "Share yours on the community site"
-msgstr ""
+msgstr "Μοιράσου τα δικά σου στον ιστότοπο της κοινότητας"
 
 #: src/app/settings/player.tsx
 msgid "Sharpens the lines and cleans up the compression in anime as it plays, most of all in older and lower-resolution shows. It applies to titles marked as anime. With a keyboard, U in the player switches it for what's playing. Uses more power, and turns itself off for a video this device can't keep up with. HDR videos, and videos about as large as the screen, stay as they are."
@@ -4640,6 +4976,10 @@ msgstr "Σύνδεση"
 msgid "Sign in failed"
 msgstr "Η σύνδεση απέτυχε"
 
+#: src/components/shell/new-app-notice.tsx
+msgid "Sign in there, then you can delete this app."
+msgstr ""
+
 #: src/app/servers/page.tsx src/app/settings/account.tsx
 msgid "Sign out"
 msgstr "Αποσύνδεση"
@@ -4772,6 +5112,11 @@ msgstr "Μικρές ετικέτες σε κάθε έκδοση για τα χ�
 msgid "Smaller subtitles"
 msgstr "Μικρότεροι υπότιτλοι"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Soap"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Solid"
 msgstr "Αδιαφανές"
@@ -4813,7 +5158,7 @@ msgstr "Space"
 msgid "Space to use"
 msgstr "Όριο χρήσης χώρου"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Specials"
 msgstr "Ειδικά επεισόδια"
 
@@ -4828,6 +5173,12 @@ msgstr "Ταχύτητα {shown}×"
 #: src/lib/input/actions.ts
 msgid "Speed up while held"
 msgstr "Επιτάχυνση με παρατεταμένο πάτημα"
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Sport"
+msgstr "Εξαγωγή"
 
 #: src/app/settings/apps.tsx
 msgid "Stable"
@@ -4881,6 +5232,11 @@ msgstr "Στερεοφωνικός ήχος"
 #: src/lib/input/keys.ts
 msgid "Stop"
 msgstr "Διακοπή"
+
+#: src/features/downloads/choose-episodes.tsx
+#, fuzzy
+msgid "Stop choosing"
+msgstr "Διακοπή ακρόασης"
 
 #: src/app/search/page.tsx
 msgid "Stop listening"
@@ -4996,7 +5352,8 @@ msgid "Subtitles the version marks as default or forced, in your language when i
 msgstr "Υπότιτλοι που η έκδοση ορίζει ως προεπιλεγμένους ή αναγκαστικούς, στη γλώσσα σου όταν τους διαθέτει."
 
 #: src/app/settings/subtitles.tsx
-msgid "Subtitles you pick or turn off while watching a show stay that way for its other episodes. Picking what the settings above would show forgets it."
+#, fuzzy
+msgid "Subtitles you pick or turn off stay that way the next time you watch that title, and in a show's other episodes. Picking what the settings above would show forgets it."
 msgstr "Οι υπότιτλοι που επιλέγεις ή απενεργοποιείς όσο παρακολουθείς μια σειρά παραμένουν έτσι και στα άλλα επεισόδιά της. Αν επιλέξεις αυτό που θα εμφάνιζαν οι παραπάνω ρυθμίσεις, η προτίμηση διαγράφεται."
 
 #: src/features/player/keys.ts
@@ -5014,6 +5371,11 @@ msgstr "Υπερανάλυση"
 #: src/lib/i18n.ts
 msgid "Support AIOStreams"
 msgstr "Στήριξε το AIOStreams"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Suspense"
+msgstr ""
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "Swipe across to seek"
@@ -5098,6 +5460,16 @@ msgstr "Πίνακας"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "Taken down from the community site"
+msgstr "Αποσύρθηκε από τον ιστότοπο της κοινότητας"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Talk"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Talk Show"
 msgstr ""
 
 #: src/features/player/lock.tsx
@@ -5107,6 +5479,11 @@ msgstr "Πάτησε για ξεκλείδωμα"
 #: src/features/player/subtitle-sync.tsx
 msgid "Tap when you hear a line and when its subtitle shows, in either order."
 msgstr "Πάτησε όταν ακούσεις μια ατάκα και όταν εμφανιστεί ο υπότιτλός της, με όποια σειρά θέλεις."
+
+#. An episode whose title is still to be announced
+#: src/lib/format.ts
+msgid "TBA"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -5121,7 +5498,12 @@ msgstr "Αυτή η διεύθυνση επέστρεψε {status}."
 msgid "That did not match. Try again."
 msgstr "Δεν ταιριάζει. Δοκίμασε ξανά."
 
-#: src/lib/subtitles/files.ts
+#: src/lib/subtitles/font-file.ts
+#, fuzzy
+msgid "That file is not a font"
+msgstr "Αυτό το αρχείο είναι πολύ μεγάλο"
+
+#: src/lib/subtitles/files.ts src/lib/subtitles/font-file.ts
 msgid "That file is too big"
 msgstr "Αυτό το αρχείο είναι πολύ μεγάλο"
 
@@ -5231,11 +5613,11 @@ msgstr "Η εικόνα του τρέχοντος τίτλου εμφανίζε�
 
 #: src/features/community/browser.tsx
 msgid "The community site didn't answer. Try again in a moment."
-msgstr ""
+msgstr "Ο ιστότοπος της κοινότητας δεν απάντησε. Δοκίμασε ξανά σε λίγο."
 
 #: src/lib/packs.ts
 msgid "The community site took this down."
-msgstr ""
+msgstr "Αυτό το στοιχείο αποσύρθηκε από τον ιστότοπο της κοινότητας."
 
 #: src/app/settings/_components/settings-card.tsx
 msgid "The default for every device. A device that changes it keeps its own."
@@ -5251,7 +5633,7 @@ msgstr "Η συσκευή συνδέθηκε"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "The file at this address changed since you added it."
-msgstr ""
+msgstr "Το αρχείο σε αυτή τη διεύθυνση έχει αλλάξει από τότε που το πρόσθεσες."
 
 #: src/lib/party/party.ts
 msgid "The host removed you from the party."
@@ -5297,6 +5679,10 @@ msgstr "Ο μέγιστος ρυθμός μετάδοσης μιας έκδοσ�
 #: src/app/settings/apps.tsx
 msgid "The movie or show whose page is open."
 msgstr "Η ταινία ή η σειρά της οποίας η σελίδα είναι ανοιχτή."
+
+#: src/components/shell/new-app-notice.tsx
+msgid "The next update replaces this app with a faster one. It keeps nothing this app saved on the TV, so you'll add your server and sign in again. Your profile's settings come back once you do."
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "The older way mpv draws, for Macs where the others fail. Some Dolby Vision videos show the wrong colours."
@@ -5414,6 +5800,11 @@ msgstr "το πρόγραμμα αναπαραγωγής της τηλεόρασ
 msgid "The usenet servers refused the sign-in"
 msgstr "Οι διακομιστές Usenet απέρριψαν τα στοιχεία σύνδεσης"
 
+#. Follows "Playback failed:"
+#: src/lib/playback/use-player.ts
+msgid "the version played a short clip instead of the title"
+msgstr ""
+
 #: src/lib/playback/player-choice.ts
 msgid "the video app Android picks"
 msgstr "η εφαρμογή βίντεο που επιλέγει το Android"
@@ -5435,9 +5826,8 @@ msgid "There are no badges this app can read at that address."
 msgstr "Δεν υπάρχουν ετικέτες που μπορεί να διαβάσει η εφαρμογή σε αυτή τη διεύθυνση."
 
 #: src/features/versions/quick-filters.ts
-#, fuzzy
 msgid "There are no quick filters this app can read at that address."
-msgstr "Δεν υπάρχουν ετικέτες που μπορεί να διαβάσει η εφαρμογή σε αυτή τη διεύθυνση."
+msgstr "Δεν υπάρχουν γρήγορα φίλτρα που να μπορεί να διαβάσει η εφαρμογή σε αυτή τη διεύθυνση."
 
 #: src/router.tsx
 msgid "There is nothing here"
@@ -5448,9 +5838,8 @@ msgid "These come before the packs' badges. Badges that share a group are altern
 msgstr "Αυτές προηγούνται των ετικετών των πακέτων. Οι ετικέτες που ανήκουν στην ίδια ομάδα είναι εναλλακτικές: εμφανίζεται μόνο η πρώτη που ταιριάζει."
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "These come before the packs' filters."
-msgstr "Καθορισμένο χρονικό διάστημα πριν από το τέλος."
+msgstr "Εμφανίζονται πριν από τα φίλτρα των πακέτων."
 
 #: src/lib/subtitles/delay.ts
 msgid "These subtitles don't match the video's own"
@@ -5485,7 +5874,7 @@ msgstr "Αυτό το πρόγραμμα περιήγησης"
 msgid "this browser cannot play this version. Nothing is converted on the server, so try another version, an external player or the desktop app."
 msgstr "αυτό το πρόγραμμα περιήγησης δεν μπορεί να αναπαράγει αυτή την έκδοση. Δεν γίνεται μετατροπή στον διακομιστή, οπότε δοκίμασε άλλη έκδοση, εξωτερικό πρόγραμμα αναπαραγωγής ή την εφαρμογή υπολογιστή."
 
-#: src/lib/playback/shaders.ts
+#: src/lib/file-store.ts
 msgid "This browser keeps no files for this site."
 msgstr "Το πρόγραμμα περιήγησης δεν έχει αποθηκεύσει αρχεία για αυτόν τον ιστότοπο."
 
@@ -5501,7 +5890,7 @@ msgstr "Το παράθυρο βίντεο του προγράμματος πε�
 msgid "This code has expired."
 msgstr "Αυτός ο κωδικός έχει λήξει."
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "This copy does not update itself."
 msgstr "Αυτό το αντίγραφο δεν ενημερώνεται αυτόματα."
 
@@ -5625,6 +6014,12 @@ msgstr "Τα δύο πατήματα απείχαν πολύ για να αντ�
 msgid "Three days"
 msgstr "Τρεις ημέρες"
 
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Thriller"
+msgstr "Επεισόδιο εκτός κύριας πλοκής"
+
 #: src/app/settings/interface.tsx
 msgid "Time format"
 msgstr "Μορφή ώρας"
@@ -5649,6 +6044,10 @@ msgstr "Τίτλος"
 #: src/app/settings/cache.tsx src/app/settings/theme.tsx
 msgid "Title pages"
 msgstr "Σελίδες τίτλων"
+
+#: src/app/settings/browsing.tsx
+msgid "Titles in each library row"
+msgstr ""
 
 #: src/app/settings/interface.tsx
 msgid "Titles, synopses and version names stay in the language the server sends."
@@ -5711,7 +6110,7 @@ msgstr "Τρέιλερ"
 msgid "Tried in order for the subtitles the setting below shows."
 msgstr "Δοκιμάζονται με τη σειρά για τους υπότιτλους που εμφανίζει η παρακάτω ρύθμιση."
 
-#: src/app/settings/apps.tsx
+#: src/app/settings/apps.tsx src/app/settings/page.tsx
 msgid "Troubleshooting"
 msgstr "Αντιμετώπιση προβλημάτων"
 
@@ -5762,6 +6161,17 @@ msgstr "Η απενεργοποίηση μιας επιλογής διαγράφ
 msgid "Turns it on or off for what is playing."
 msgstr "Ενεργοποιεί ή απενεργοποιεί τη ρύθμιση για το βίντεο που παίζει."
 
+#: src/app/settings/interface.tsx
+#, fuzzy
+msgid "TV layout"
+msgstr "Διάταξη επεισοδίων"
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "TV Movie"
+msgstr "Ταινίες"
+
 #: src/app/settings/cache.tsx
 msgid "Two weeks"
 msgstr "Δύο εβδομάδες"
@@ -5790,7 +6200,7 @@ msgstr "Αναίρεση εγκατάλειψης σειράς"
 msgid "Unfinished"
 msgstr "Ημιτελής"
 
-#: src/lib/playback/controller.ts
+#: src/features/player/options.tsx src/lib/playback/controller.ts
 msgid "Unknown language"
 msgstr "Άγνωστη γλώσσα"
 
@@ -5830,7 +6240,7 @@ msgstr "Αμέσως μετά: {upNext}"
 msgid "Up to {MAX_FEATURED}, mixed together. Left empty, your first movie and show libraries are featured."
 msgstr "Έως {MAX_FEATURED}, σε ενιαία προβολή. Αν δεν επιλέξεις τίποτα, προβάλλονται οι πρώτες βιβλιοθήκες ταινιών και σειρών σου."
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Up to date."
 msgstr "Είναι ενημερωμένο."
 
@@ -5839,13 +6249,12 @@ msgid "Upcoming"
 msgstr "Προσεχώς"
 
 #: src/app/settings/_components/css-items.tsx
-#, fuzzy
 msgid "Update"
-msgstr "Ενημερώσεις"
+msgstr "Ενημέρωση"
 
 #: src/app/settings/_components/css-items.tsx
 msgid "Update {name} to version {version}?"
-msgstr ""
+msgstr "Να ενημερωθεί το {name} στην έκδοση {version};"
 
 #: src/components/shell/update-prompt.tsx
 msgid "Update ready"
@@ -5876,18 +6285,20 @@ msgid "Usage statistics"
 msgstr "Στατιστικά χρήσης"
 
 #: src/app/settings/_components/css-items.tsx
-#, fuzzy
 msgid "Use {name}"
-msgstr "Όνομα χρήστη"
+msgstr "Χρήση του {name}"
+
+#: src/app/settings/subtitles.tsx
+msgid "Use another font"
+msgstr ""
 
 #: src/app/sign-in/page.tsx
 msgid "Use Quick Connect, or the configuration’s password."
 msgstr "Χρησιμοποίησε τη Γρήγορη σύνδεση ή τον κωδικό πρόσβασης της διαμόρφωσης."
 
 #: src/app/settings/_components/css-items.tsx
-#, fuzzy
 msgid "Use the changed {name}?"
-msgstr "Προβάλλεται: {name}"
+msgstr "Να χρησιμοποιηθεί το ενημερωμένο {name};"
 
 #: src/app/sign-in/page.tsx
 msgid "Use the configuration’s password."
@@ -5937,11 +6348,11 @@ msgstr "UUID ή ψευδώνυμο"
 msgid "Version"
 msgstr "Έκδοση"
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Version {version} installs on the next start."
 msgstr "Η έκδοση {version} θα εγκατασταθεί στην επόμενη εκκίνηση."
 
-#: src/lib/hosts/shell/index.ts
+#: src/lib/hosts/shell/updates.ts
 msgid "Version {version} is ready to install."
 msgstr "Η έκδοση {version} είναι έτοιμη για εγκατάσταση."
 
@@ -6002,7 +6413,7 @@ msgstr "Προβολή"
 msgid "Visit"
 msgstr "Επίσκεψη"
 
-#: src/lib/hosts/shell/android.ts
+#: src/lib/hosts/shell/mobile.ts
 msgid "Voice search failed"
 msgstr "Η φωνητική αναζήτηση απέτυχε"
 
@@ -6061,6 +6472,17 @@ msgstr "Αναμονή έγκρισης…"
 #: src/lib/streams/index.ts
 msgid "Waiting for peers to send…"
 msgstr "Αναμονή δεδομένων από ομότιμους…"
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "War"
+msgstr "Γραμμή"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "War & Politics"
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Wasted"
@@ -6126,6 +6548,12 @@ msgstr "Προβάλλεται: {name}, στο {at}"
 #: src/app/settings/about.tsx
 msgid "Web app"
 msgstr "Web εφαρμογή"
+
+#: src/lib/format.ts
+#, fuzzy
+msgctxt "genre"
+msgid "Western"
+msgstr "Χθες"
 
 #: src/components/send-report.tsx
 msgid "What happened"
@@ -6244,7 +6672,8 @@ msgid "Whether the bar at the bottom, and tabs along the top, name each page."
 msgstr "Αν η κάτω γραμμή και οι επάνω καρτέλες εμφανίζουν το όνομα κάθε σελίδας."
 
 #: src/app/settings/interface.tsx
-msgid "Whether the rail names each page only while you're in it, or all the time."
+#, fuzzy
+msgid "Whether the rail names each page only while you're in it, all the time, or never."
 msgstr "Αν η πλευρική στήλη εμφανίζει το όνομα κάθε σελίδας μόνο όταν βρίσκεσαι σε αυτή ή συνεχώς."
 
 #: src/app/settings/interface.tsx
@@ -6376,13 +6805,16 @@ msgid "Your player plays in another app, which can't follow a party. Choose the 
 msgstr "Το πρόγραμμά σου αναπαραγωγής λειτουργεί σε άλλη εφαρμογή, που δεν μπορεί να ακολουθήσει μια ομαδική προβολή. Επίλεξε το πρόγραμμα αναπαραγωγής αυτής της εφαρμογής στις ρυθμίσεις για να παρακολουθήσετε μαζί."
 
 #: src/app/settings/_components/version-settings.tsx
-#, fuzzy
 msgid "Your quick filters"
-msgstr "Γρήγορα φίλτρα"
+msgstr "Τα γρήγορα φίλτρα σου"
 
 #: src/app/item/_components/rating.tsx
 msgid "Your rating"
 msgstr "Η βαθμολογία σου"
+
+#: src/components/shell/new-app-notice.tsx
+msgid "Your server: <0>{server}</0>"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Your watch history and totals."

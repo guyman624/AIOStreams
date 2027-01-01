@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   BiArrowBack,
@@ -46,8 +46,9 @@ import {
 } from '@/lib/playback/start';
 import type { EngineStream } from '@/lib/streams';
 import { PlaybackReporter } from '@/lib/playback/reporter';
+import { usePlaybackBrightness } from '@/lib/playback/brightness';
 import { currentHost } from '@/lib/hosts';
-import { appBridge, appLog } from '@/lib/hosts/shell/bridge';
+import { appLog } from '@/lib/hosts/shell/bridge';
 import { useFeature } from '@/lib/jellyfin/server-info';
 import {
   leaveFullscreen,
@@ -68,10 +69,10 @@ import { serverChapters, trickplayFeed } from '@/lib/playback/trickplay';
 import { useNowPlaying } from '@/lib/playback/now-playing';
 import { usePlayingAnime } from '@/lib/playback/upscaling';
 import {
-  useShowPicks,
-  useShowTrackPicks,
-  withShowPick,
-} from '@/lib/playback/show-tracks';
+  useRememberedPicks,
+  useRememberPicks,
+  withRememberedPick,
+} from '@/lib/playback/remembered-tracks';
 import type {
   PlayerOptions,
   PlayerController,
@@ -94,7 +95,7 @@ import {
   usePlaybackPrefs,
   type PlaybackPrefs,
 } from '@/lib/jellyfin/user-config';
-import { fullTitle } from '@/lib/format';
+import { fullTitle, ticksToMs } from '@/lib/format';
 import { navigate, to, versionsPath } from '@/lib/paths';
 import {
   canMinimise,
@@ -104,6 +105,7 @@ import {
   playOn,
   setLaunched,
   stopPlayback,
+  titleOf,
   usePlayback,
 } from '@/lib/playback/session';
 import { leaveAppPip, useAppPip } from '@/lib/hosts/shell/pip';
@@ -115,7 +117,7 @@ import {
   useDocumentPip,
 } from '@/lib/playback/document-pip';
 import { PictureInPicture } from '@/features/player/picture-in-picture';
-import { noteChannelPlayed } from '@/features/live-tv/live-tv';
+import { endOf, noteChannelPlayed } from '@/features/live-tv/live-tv';
 import { useZap, type Zap } from '@/features/player/live';
 import { useAction } from '@/lib/input';
 import { MiniPlayer, type MiniVideoPlace } from '@/features/player/mini-player';
@@ -240,7 +242,7 @@ export function PlayerPage({
     enabled: !local && !!named,
   });
   const playback = usePlaybackPrefs();
-  const picks = useShowPicks();
+  const picks = useRememberedPicks();
   useSessionPage(mini);
 
   // Pinned once found: a refreshed version list must not restart playback.
@@ -335,7 +337,7 @@ export function PlayerPage({
       item: item.data,
       source,
       playSessionId: info.data?.PlaySessionId ?? null,
-      prefs: withShowPick(playback.prefs, picks.data, item.data),
+      prefs: withRememberedPick(playback.prefs, picks.data, item.data),
       launched: player.kind === 'launched' ? player : undefined,
       local,
       youTube: youTube.data ?? undefined,
@@ -401,6 +403,8 @@ export function useSessionPage(mini: boolean) {
   usePlayerPage(!mini);
   const host = currentHost();
   usePlayerFullscreen((!host.player || !!host.fullscreen) && !mini);
+  const pip = useAppPip();
+  usePlaybackBrightness(!mini && !pip);
   // Unless the next player's page took over.
   React.useEffect(
     () => () => {
@@ -492,10 +496,23 @@ function useNextVersion(
   const infoOptions = usePlaybackInfoOptions();
   return async (startMs: number): Promise<boolean> => {
     noteFailed(item.Id!, source);
-    const info = await queryClient
-      .fetchQuery(infoOptions(item.Id!))
-      .catch(() => undefined);
-    const next = nextVersions(item.Id!, playableSources(info), source)[0];
+    const options = infoOptions(item.Id!);
+    const after = (versions: SourceInfo[]) =>
+      nextVersions(item.Id!, versions, source)[0];
+    const next =
+      after(playableSources(queryClient.getQueryData(options.queryKey))) ??
+      after(
+        playableSources(
+          await queryClient.fetchQuery(options).catch(() => undefined)
+        )
+      );
+    const playing = titleOf(playbackNow());
+    if (
+      !playing ||
+      playing.itemId !== item.Id ||
+      playing.sourceId !== source.Id
+    )
+      return true;
     if (!next) return false;
     appLog('info', `failover: version ${source.Id} failed`);
     playOn({ itemId: item.Id!, sourceId: next.Id!, startMs, playlist });
@@ -605,6 +622,8 @@ function useReporting(
   React.useEffect(() => {
     reporter.current?.progress('SubtitleTrackChange');
   }, [subtitle]);
+
+  return React.useCallback(() => reporter.current?.finish(), []);
 }
 
 function Failure({
@@ -732,8 +751,8 @@ function windowSize(source: SourceInfo): { width: number; height: number } {
 }
 
 /** Sized from the video's height, as a cue is by default; Firefox reads a percentage against the page font. */
-function cueCss(style: SubtitleStyle): string {
-  const css = subtitleCss(style);
+function cueCss(style: SubtitleStyle, brightness: number): string {
+  const css = subtitleCss(style, brightness);
   return `video::cue {
     font-size: calc(${subtitleScale(style)} * 5vh);
     font-weight: ${css.fontWeight};
@@ -748,16 +767,18 @@ function cueCss(style: SubtitleStyle): string {
 function SubtitleText({
   text,
   style,
+  brightness,
   lift,
   framed,
 }: {
   text: string;
   style: SubtitleStyle;
+  brightness: number;
   lift: number;
   framed?: boolean;
 }) {
   const { fontWeight, fontFamily, color, backgroundColor, textShadow } =
-    subtitleCss(style);
+    subtitleCss(style, brightness);
   const raise = subtitleHeight(style, lift) - subtitleHeight(style);
   const unit = framed ? 'cqh' : 'vh';
   return (
@@ -922,14 +943,27 @@ function Player({
       minimise();
     else stop();
   };
+  const openedAt = React.useMemo(() => Date.now(), [item.Id]);
+  const onAir =
+    item.Type === 'Program' && !!item.EndDate && openedAt < endOf(item);
   const onEnded = React.useCallback(() => {
-    if (!playlistItemId) return ended.onEnded();
-    const state = party.state();
-    const more = !!state && state.queue.length > state.playingIndex + 1;
-    party.request(
-      more ? { type: 'NextItem', playlistItemId } : { type: 'Stop' }
-    );
-  }, [playlistItemId, ended]);
+    if (playlistItemId) {
+      const state = party.state();
+      const more = !!state && state.queue.length > state.playingIndex + 1;
+      return party.request(
+        more ? { type: 'NextItem', playlistItemId } : { type: 'Stop' }
+      );
+    }
+    // A catch-up of a programme still on air ends where its channel is now.
+    const channel = onAir && item.ChannelId;
+    if (channel)
+      return playOn({
+        itemId: channel,
+        sourceId: lastVersions.get(channel)?.id ?? '',
+        startMs: 0,
+      });
+    ended.onEnded();
+  }, [playlistItemId, ended, item, onAir]);
   const nextLiveVersion = useNextLiveVersion(item, source, playlist);
   const nextVersion = useNextVersion(item, source, playlist);
   const zap = useZap(item.Id!, item.Type === 'TvChannel');
@@ -959,19 +993,26 @@ function Player({
       pictures: trickplayFeed(client, item, source),
     };
   }, [local, youTube, client, item, source]);
-  const laterSubtitles = useLaterSubtitles(item.Id!, source, !local?.local);
+  const streamed = engine?.url ?? directUrl(client, item.Id!, source);
+  const headers = local?.local ? undefined : requiredHeaders(source);
+  const laterSubtitles = useLaterSubtitles(
+    item.Id!,
+    source,
+    !local?.local,
+    youTube ? undefined : { url: streamed, headers }
+  );
   const own = usePlayer(engines, {
     client,
     item,
-    url: local?.local
-      ? local.local.video
-      : (youTube ?? engine?.url ?? directUrl(client, item.Id!, source)),
-    headers: local?.local ? undefined : requiredHeaders(source),
+    url: local?.local ? local.local.video : (youTube ?? streamed),
+    headers,
     subtitleUrl: local ? localSubtitle : undefined,
     laterSubtitles,
     source,
     startMs,
     onEnded,
+    // A catch-up still on air holds only what has aired.
+    runtimeMs: onAir ? undefined : ticksToMs(item.RunTimeTicks),
     onClosed: stop,
     onAdvance: (next) => {
       countPlayedOn();
@@ -1026,6 +1067,7 @@ function Player({
         : undefined,
     [playlistItemId, playForParty, queued]
   );
+  const finish = useReporting(player, { item, source, playSessionId });
   const next = useUpNextPrompt({
     item,
     source,
@@ -1034,6 +1076,7 @@ function Player({
     onBack: stop,
     group,
     playlist,
+    finish,
   });
   connect(next);
   const switchVersion = useSwitchVersion(item, source, player, next.playlist);
@@ -1057,14 +1100,13 @@ function Player({
           }
     );
   const queue = useQueue(item, next.playlist);
-  const controls = useShowTrackPicks(player, item, source);
+  const controls = useRememberPicks(player, item, source);
   // Here rather than in a view, so it skips in picture-in-picture too.
   const skipping = useSegmentSkip({
     items: segments,
     player: controls,
     offeringNext: !!next.element,
   });
-  useReporting(player, { item, source, playSessionId });
   const act = useNowPlaying(item, player, {
     onStop: stop,
     onNext: next.next ? next.playNext : undefined,
@@ -1131,6 +1173,7 @@ function Player({
                       : undefined
                   }
                   onParty={together}
+                  release={source.aiostreams}
                   quality={
                     convertible
                       ? {
@@ -1186,6 +1229,11 @@ export function PlayerSurface({
   const [subtitleStyle] = useSetting(settings.subtitle.style);
   const [fit] = useSetting(settings.video.fit);
   const live = !!source.IsInfiniteStream;
+  const brightness = source.MediaStreams?.some(
+    (s) => s.Type === 'Video' && s.VideoRange === 'HDR'
+  )
+    ? subtitleStyle.hdrBrightness
+    : 100;
   const pip = useAppPip();
   useFullWindowFor(needsPage);
   const [place, setPlace] = React.useState<MiniVideoPlace | null>(null);
@@ -1237,15 +1285,14 @@ export function PlayerSurface({
   if (pip)
     return (
       <div data-page="player" className="fixed inset-0">
-        {/* Android draws its own controls over the small window. */}
-        {currentHost().name === 'desktop' && (
+        {currentHost().playerFeatures?.includes('pipControls') && (
           <PictureInPicture
             player={controls}
             skipping={skipping}
             live={live}
             onClose={onClose}
             onLeave={leaveAppPip}
-            onDrag={() => appBridge()?.send({ type: 'window-drag' })}
+            onDrag={() => currentHost().window?.drag()}
           />
         )}
       </div>
@@ -1253,12 +1300,15 @@ export function PlayerSurface({
   // The same element either way, as a new video would start the file again.
   return (
     <div data-page="player" className={mini ? 'contents' : 'fixed inset-0'}>
+      {brightness < 100 && (
+        <style>{`canvas[data-ui=subtitles] { filter: brightness(${brightness}%); }`}</style>
+      )}
       {video && (
         <>
           <div ref={slot} className="contents" />
           {createPortal(
             <>
-              <style>{cueCss(subtitleStyle)}</style>
+              <style>{cueCss(subtitleStyle, brightness)}</style>
               {/* The engine's canvas and the subtitle layers sit here with the video, and move with it. */}
               <div
                 data-ui="video-frame"
@@ -1287,6 +1337,7 @@ export function PlayerSurface({
                   framed
                   text={player.subtitleText}
                   style={subtitleStyle}
+                  brightness={brightness}
                   lift={mini ? undefined : player.subtitleLift}
                 />
               </div>
@@ -1320,6 +1371,7 @@ export function PlayerSurface({
             <PageSubtitle
               text={player.subtitleText}
               style={subtitleStyle}
+              brightness={brightness}
               lift={player.subtitleLift}
             />
           )}

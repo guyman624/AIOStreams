@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::discord::Presence;
+use crate::discovery::FoundServer;
 use crate::licenses::LicenseList;
 use crate::now_playing::{self, MediaKey};
 use crate::playback::{Change, Chapter, Load, PlayerState, Settings, Style, SubtitleLine, Track};
@@ -50,6 +51,12 @@ pub struct VideoFrame {
 
 fn shown() -> bool {
     true
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+pub struct PageSize {
+    pub width: f64,
+    pub height: f64,
 }
 
 #[derive(Debug, Deserialize)]
@@ -134,6 +141,15 @@ pub enum Inbound {
         request: String,
         id: String,
     },
+    /// Answered with `range-read` carrying the same `request`.
+    ReadRange {
+        request: String,
+        url: String,
+        #[serde(default)]
+        headers: BTreeMap<String, String>,
+        start: u64,
+        length: u64,
+    },
     /// Asks for an `audio-devices` answer.
     AudioDevices,
     /// A subtitle file the user dropped or picked, base64-encoded.
@@ -142,6 +158,11 @@ pub enum Inbound {
         data: String,
         #[serde(default)]
         external: bool,
+    },
+    /// The font file subtitles can draw in, base64-encoded, in place of the last; `None` drops
+    /// it. Answered with `subtitle-font`.
+    SubtitleFont {
+        data: Option<String>,
     },
     /// Asks for an `external-players` answer.
     ExternalPlayers,
@@ -166,6 +187,10 @@ pub enum Inbound {
     /// behind the page again.
     PlayerFrame {
         frame: Option<VideoFrame>,
+    },
+    /// Zooms the page to fit at least `least` of its pixels in the window; none leaves it unzoomed.
+    PageFit {
+        least: Option<PageSize>,
     },
     Minimize,
     Close,
@@ -199,6 +224,8 @@ pub enum Inbound {
     },
     /// The licences of what the app ships besides the page.
     Licenses,
+    /// Answered with `servers-found`.
+    FindServers,
     /// Checks for an update and downloads it; `None` keeps the installed channel.
     UpdateCheck {
         channel: Option<UpdateChannel>,
@@ -358,6 +385,12 @@ pub enum Outbound {
         #[serde(rename = "originalLanguage", skip_serializing_if = "Option::is_none")]
         original_language: Option<String>,
     },
+    /// The file's whole size, and the part in base64; neither where it was refused.
+    RangeRead {
+        request: String,
+        size: Option<u64>,
+        data: Option<String>,
+    },
     PlayerState {
         #[serde(flatten)]
         state: PlayerState,
@@ -442,6 +475,11 @@ pub enum Outbound {
     WindowState {
         maximized: bool,
     },
+    /// The page's zoom, and the device pixels to one of the page's without it.
+    PageFit {
+        zoom: f64,
+        scale: f64,
+    },
     AppInfo {
         app: &'static str,
         platform: &'static str,
@@ -467,7 +505,11 @@ pub enum Outbound {
     Diagnostics {
         text: String,
     },
+    SubtitleFont,
     Licenses(LicenseList),
+    ServersFound {
+        servers: Vec<FoundServer>,
+    },
     /// `checking`, `downloading`, `ready`, `current`, `error`, or `off` for a
     /// copy Velopack did not install.
     UpdateState {

@@ -284,7 +284,14 @@ router.get(
         'Debrid resolve succeeded, redirecting'
       );
 
-      res.setHeader('Cache-Control', 'no-store');
+      // mpv/FFmpeg goes back to this URL on every seek unless the redirect is
+      // cacheable. max-age must come first, as FFmpeg 8.0 misparses it otherwise.
+      res.setHeader(
+        'Cache-Control',
+        result.url.includes('/api/v1/engine/stream/')
+          ? 'max-age=3600, private'
+          : 'no-store'
+      );
       res.redirect(307, result.url);
 
       const played = resolvedFrom.get(result.url);
